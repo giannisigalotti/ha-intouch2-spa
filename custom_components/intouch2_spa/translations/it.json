@@ -161,6 +161,21 @@
       },
       "check_spa_due": {
         "name": "Scadenza controllo spa"
+      },
+      "pump_timeout": {
+        "name": "Spegnimento automatico pompa"
+      },
+      "light_timeout": {
+        "name": "Spegnimento automatico luce"
+      },
+      "pump_request_timer": {
+        "name": "Timer richiesta pompa"
+      },
+      "light_request_timer": {
+        "name": "Timer richiesta luce"
+      },
+      "standby_request_timer": {
+        "name": "Timer richiesta standby"
       }
     },
     "light": {

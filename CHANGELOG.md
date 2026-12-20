@@ -4,6 +4,8 @@
 
 - Entity names that come from geckolib ("Pump 1", "Heater", "Rinse filter
   due"…) are now translated; Italian added. Entity ids do not change.
+- Read-only sensors for the automatic switch-off of pump and light, and
+  (disabled by default) the user request timers.
 - Fixed the Home Assistant 2026.12 warnings about `DeviceInfo` and
   `UNDEFINED`.
 

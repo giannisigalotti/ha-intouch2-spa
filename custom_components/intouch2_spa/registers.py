@@ -139,6 +139,45 @@ SENSORS: tuple[SpaSensorDescription, ...] = (
         icon="mdi:leaf",
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
+    # Automatic switch-off of pump and light, as set on the board: read only.
+    SpaSensorDescription(
+        key="PumpTimeOut",
+        translation_key="pump_timeout",
+        device_class=SensorDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.MINUTES,
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    SpaSensorDescription(
+        key="LightTimeOut",
+        translation_key="light_timeout",
+        device_class=SensorDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.MINUTES,
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    # Counters of the requests made by the user (pump, light, standby). What
+    # exactly they count is not confirmed on a real spa yet, so they are off
+    # by default and have no unit.
+    SpaSensorDescription(
+        key="UdPumpTime",
+        translation_key="pump_request_timer",
+        icon="mdi:timer-outline",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    SpaSensorDescription(
+        key="UdLightTime",
+        translation_key="light_request_timer",
+        icon="mdi:timer-outline",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
+    SpaSensorDescription(
+        key="UdQuietTime",
+        translation_key="standby_request_timer",
+        icon="mdi:timer-outline",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
+    ),
 )
 
 BINARY_SENSORS: tuple[SpaBinarySensorDescription, ...] = (

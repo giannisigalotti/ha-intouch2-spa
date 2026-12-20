@@ -161,6 +161,21 @@
       },
       "check_spa_due": {
         "name": "Check Spa due"
+      },
+      "pump_timeout": {
+        "name": "Pump automatic switch-off"
+      },
+      "light_timeout": {
+        "name": "Light automatic switch-off"
+      },
+      "pump_request_timer": {
+        "name": "Pump request timer"
+      },
+      "light_request_timer": {
+        "name": "Light request timer"
+      },
+      "standby_request_timer": {
+        "name": "Standby request timer"
       }
     },
     "light": {
