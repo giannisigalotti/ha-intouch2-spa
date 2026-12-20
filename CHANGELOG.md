@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - Entity names that come from geckolib ("Pump 1", "Heater", "Rinse filter
   due"…) are now translated; Italian added. Entity ids do not change.

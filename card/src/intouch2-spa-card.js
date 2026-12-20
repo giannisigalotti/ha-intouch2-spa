@@ -6,7 +6,7 @@ import { findEntities, nextPumpCall, pumpLevel, shortName, spaDevices } from "./
 import { texts } from "./i18n.js";
 import "./editor.js";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const DEFAULT_COLOR = "#2E9BFF";
 
 const STYLE = `
