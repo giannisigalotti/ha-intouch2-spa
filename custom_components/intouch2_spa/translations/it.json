@@ -1,0 +1,137 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Spa in.touch2",
+        "description": "Indirizzo IP del modulo in.touch2. Il collegamento resta sulla rete locale: niente cloud.",
+        "data": {
+          "address": "Indirizzo IP"
+        }
+      },
+      "pick": {
+        "title": "Scegli la spa",
+        "data": {
+          "identifier": "Spa"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Indirizzo IP non valido.",
+      "no_spa": "Nessuna spa ha risposto a questo indirizzo."
+    },
+    "abort": {
+      "already_configured": "Questa spa è già configurata."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "thermal_fuse_error": {
+        "name": "Errore fusibile termico"
+      },
+      "probe_error": {
+        "name": "Errore sonda temperatura"
+      },
+      "overheat_error": {
+        "name": "Errore surriscaldamento"
+      },
+      "regulation_probe_error": {
+        "name": "Errore sonda di regolazione"
+      },
+      "temperature_not_valid": {
+        "name": "Temperatura non valida"
+      },
+      "water_too_hot": {
+        "name": "Acqua troppo calda"
+      },
+      "heater_relay_stuck": {
+        "name": "Relè riscaldatore bloccato"
+      },
+      "relay_stuck": {
+        "name": "Relè bloccato"
+      },
+      "pump_1_high_speed_relay_stuck": {
+        "name": "Relè velocità alta pompa 1 bloccato"
+      },
+      "pump_2_high_speed_relay_stuck": {
+        "name": "Relè velocità alta pompa 2 bloccato"
+      },
+      "ambient_overheat": {
+        "name": "Surriscaldamento ambiente"
+      },
+      "filtration_suspended_by_error": {
+        "name": "Filtrazione sospesa per un errore"
+      },
+      "filtration_suspended_by_use": {
+        "name": "Filtrazione sospesa per uso"
+      },
+      "filtration_suspended_by_overheat": {
+        "name": "Filtrazione sospesa per surriscaldamento"
+      },
+      "economy_program_enabled": {
+        "name": "Programma economico abilitato"
+      },
+      "economy_program_running": {
+        "name": "Programma economico in corso"
+      }
+    },
+    "sensor": {
+      "filtration_cycles": {
+        "name": "Cicli di filtrazione al giorno"
+      },
+      "filtration_start": {
+        "name": "Inizio filtrazione"
+      },
+      "filtration_duration": {
+        "name": "Durata filtrazione"
+      },
+      "economy_start": {
+        "name": "Inizio programma economico"
+      },
+      "economy_duration": {
+        "name": "Durata programma economico"
+      },
+      "economy_type": {
+        "name": "Tipo programma economico"
+      },
+      "economy_program_available": {
+        "name": "Programma economico disponibile"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "settings": {
+        "data": {
+          "show_ping": "Mostra il sensore di ping (log più grande)",
+          "min_target_temperature": "Temperatura impostabile minima (°C, facoltativa)",
+          "max_target_temperature": "Temperatura impostabile massima (°C, facoltativa)"
+        },
+        "description": "L'intervallo della temperatura impostabile si può solo restringere: valgono sempre i limiti della spa. Sulla spa non viene scritto nulla."
+      },
+      "init": {
+        "title": "Opzioni",
+        "menu_options": {
+          "settings": "Impostazioni",
+          "migrate_gecko": "Prendi le entità dell'integrazione Gecko"
+        }
+      },
+      "migrate_gecko": {
+        "title": "Prendi le entità di Gecko",
+        "description": "La voce “{gecko}” dell'integrazione Gecko ha la stessa spa, con {count} entità. Passano a questa integrazione tenendo ID, nome, icona, stanza e storico, così dashboard e automazioni continuano a funzionare. Le entità che questa integrazione aveva creato per le stesse cose vengono tolte; le sue altre entità prendono il nome del dispositivo.\n\nPrima disattiva “{gecko}” (Impostazioni → Dispositivi e servizi → Gecko → ⋮ → Disattiva). Dopo resta disattivata e si può eliminare. Prima di questo passo conviene un backup di Home Assistant."
+      }
+    },
+    "error": {
+      "invalid_range": "La temperatura minima deve essere più bassa della massima.",
+      "gecko_loaded": "L'integrazione Gecko è ancora attiva: disattivala prima."
+    },
+    "abort": {
+      "migrated": "Fatto: {moved} entità prese da Gecko, {renamed} rinominate. L'integrazione si sta ricaricando.",
+      "no_gecko": "Nessuna voce dell'integrazione Gecko ha questa spa."
+    }
+  },
+  "exceptions": {
+    "target_out_of_range": {
+      "message": "{value} è fuori dall'intervallo consentito {low}–{high}."
+    }
+  }
+}

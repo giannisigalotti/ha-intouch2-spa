@@ -1,0 +1,3539 @@
+[
+ {
+  "blocco": "cfg",
+  "chiave": "ConfigNumber",
+  "percorso": "ConfigStructure/ConfigNumber",
+  "pos": 0,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "Out1",
+  "percorso": "ConfigStructure/HCOutputConfig/Out1",
+  "pos": 12,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "P1H",
+   "P1L",
+   "P2H",
+   "P2L",
+   "P3H",
+   "P3L",
+   "P4H",
+   "P4L",
+   "P5",
+   "BLO",
+   "CP",
+   "O3",
+   "L120",
+   "HTR",
+   "",
+   "",
+   "",
+   "",
+   "FullOn",
+   "",
+   "",
+   "",
+   "",
+   "Protection",
+   "",
+   "",
+   "AUX"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "Out2",
+  "percorso": "ConfigStructure/HCOutputConfig/Out2",
+  "pos": 13,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "P1H",
+   "P1L",
+   "P2H",
+   "P2L",
+   "P3H",
+   "P3L",
+   "P4H",
+   "P4L",
+   "P5",
+   "BLO",
+   "CP",
+   "O3",
+   "L120",
+   "HTR",
+   "",
+   "",
+   "",
+   "",
+   "FullOn",
+   "",
+   "",
+   "",
+   "",
+   "Protection",
+   "",
+   "",
+   "AUX"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "Out3",
+  "percorso": "ConfigStructure/HCOutputConfig/Out3",
+  "pos": 14,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "P1H",
+   "P1L",
+   "P2H",
+   "P2L",
+   "P3H",
+   "P3L",
+   "P4H",
+   "P4L",
+   "P5",
+   "BLO",
+   "CP",
+   "O3",
+   "L120",
+   "HTR",
+   "",
+   "",
+   "",
+   "",
+   "FullOn",
+   "",
+   "",
+   "",
+   "",
+   "Protection",
+   "",
+   "",
+   "AUX"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "OutHtr",
+  "percorso": "ConfigStructure/HCOutputConfig/OutHtr",
+  "pos": 16,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "P1H",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "HTR"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "Out1Cur",
+  "percorso": "ConfigStructure/HCOutputConfig/Out1Cur",
+  "pos": 36,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "Out2Cur",
+  "percorso": "ConfigStructure/HCOutputConfig/Out2Cur",
+  "pos": 37,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "Out3Cur",
+  "percorso": "ConfigStructure/HCOutputConfig/Out3Cur",
+  "pos": 38,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "OutHtRCur",
+  "percorso": "ConfigStructure/HCOutputConfig/OutHtRCur",
+  "pos": 40,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "Direct",
+  "percorso": "ConfigStructure/LCOutputConfig/Direct",
+  "pos": 15,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "CP"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "DirectCur",
+  "percorso": "ConfigStructure/LCOutputConfig/DirectCur",
+  "pos": 39,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "OutLi",
+  "percorso": "ConfigStructure/LVOutputConfig/OutLi",
+  "pos": 79,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "LI"
+  ],
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "LightInts",
+  "percorso": "ConfigStructure/LVOutputConfig/LightInts",
+  "pos": 80,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "PumpTimeOut",
+  "percorso": "ConfigStructure/TimeOut/PumpTimeOut",
+  "pos": 54,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "LightTimeOut",
+  "percorso": "ConfigStructure/TimeOut/LightTimeOut",
+  "pos": 55,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "L120TimeOut",
+  "percorso": "ConfigStructure/TimeOut/L120TimeOut",
+  "pos": 56,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "L120Timer",
+  "percorso": "ConfigStructure/TimeOut/L120Timer",
+  "pos": 81,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 0,
+  "valori": [
+   "Shared",
+   "Own"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "AuxTimeOut",
+  "percorso": "ConfigStructure/TimeOut/AuxTimeOut",
+  "pos": 48,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "FiltInterface",
+  "percorso": "ConfigStructure/FilterConfig/FiltInterface",
+  "pos": 32,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "PurgeOnly",
+   "FiltCP",
+   "FiltP1",
+   "FiltP1DurOnly"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "CpUsage",
+  "percorso": "ConfigStructure/FilterConfig/CpUsage",
+  "pos": 27,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "STANDARD",
+   "ALWAYS_ON"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "OtOption",
+  "percorso": "ConfigStructure/FilterConfig/OtOption",
+  "pos": 57,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "Disabled",
+   "AlwaysEnabled",
+   "WithSPOver95F"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "PurgeSpeed",
+  "percorso": "ConfigStructure/FilterConfig/PurgeSpeed",
+  "pos": 81,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 2,
+  "valori": [
+   "Lo",
+   "Hi"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "OTTriggerG",
+  "percorso": "ConfigStructure/AdvanceFilterConfig/OTTriggerG",
+  "pos": 58,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "CpOnTimeDuringOT",
+  "percorso": "ConfigStructure/AdvanceFilterConfig/CpOnTimeDuringOT",
+  "pos": 59,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "CpOffTimeDuringOT",
+  "percorso": "ConfigStructure/AdvanceFilterConfig/CpOffTimeDuringOT",
+  "pos": 60,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "FiltOnTimeDuringOT",
+  "percorso": "ConfigStructure/AdvanceFilterConfig/FiltOnTimeDuringOT",
+  "pos": 61,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "FiltSuspendTime",
+  "percorso": "ConfigStructure/AdvanceFilterConfig/FiltSuspendTime",
+  "pos": 62,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "DrainMode",
+  "percorso": "ConfigStructure/AdvanceFilterConfig/DrainMode",
+  "pos": 78,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "P1",
+   "CP"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "O3Usage",
+  "percorso": "ConfigStructure/O3Config/O3Usage",
+  "pos": 28,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "Filter",
+   "Always"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "O3Pump",
+  "percorso": "ConfigStructure/O3Config/O3Pump",
+  "pos": 29,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "CP",
+   "P1"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "O3Type",
+  "percorso": "ConfigStructure/O3Config/O3Type",
+  "pos": 30,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "Standard",
+   "Toggle"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "O3SuspendTime",
+  "percorso": "ConfigStructure/O3Config/O3SuspendTime",
+  "pos": 63,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "SetpointG",
+  "percorso": "ConfigStructure/WaterTemperatureControl/SetpointG",
+  "pos": 1,
+  "lunghezza": 2,
+  "tipo": "temp",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "TempUnits",
+  "percorso": "ConfigStructure/WaterTemperatureControl/TempUnits",
+  "pos": 33,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "F",
+   "C"
+  ],
+  "accesso": "ALL",
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "HeaterPump",
+  "percorso": "ConfigStructure/WaterTemperatureControl/HeaterPump",
+  "pos": 31,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "CP",
+   "P1"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "FlowDetector",
+  "percorso": "ConfigStructure/WaterTemperatureControl/FlowDetector",
+  "pos": 25,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "inFlo",
+   "NotInstalled",
+   "PressureSwitch"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "ProbeLocation",
+  "percorso": "ConfigStructure/WaterTemperatureControl/ProbeLocation",
+  "pos": 81,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 3,
+  "valori": [
+   "IntoPiping",
+   "IntoTub"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "CooldownTime",
+  "percorso": "ConfigStructure/WaterTemperatureControl/CooldownTime",
+  "pos": 35,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "MinSetpointG",
+  "percorso": "ConfigStructure/WaterTemperatureControl/MinSetpointG",
+  "pos": 66,
+  "lunghezza": 2,
+  "tipo": "temp",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "MaxSetpointG",
+  "percorso": "ConfigStructure/WaterTemperatureControl/MaxSetpointG",
+  "pos": 68,
+  "lunghezza": 2,
+  "tipo": "temp",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "EconType",
+  "percorso": "ConfigStructure/WaterTemperatureControl/EconType",
+  "pos": 70,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "Standard",
+   "Night"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "NoHeatPeriod",
+  "percorso": "ConfigStructure/WaterTemperatureControl/NoHeatPeriod",
+  "pos": 77,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "MaxNumberOfPhases",
+  "percorso": "ConfigStructure/InputSupply/MaxNumberOfPhases",
+  "pos": 26,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "UL_CE",
+  "percorso": "ConfigStructure/InputSupply/UL_CE",
+  "pos": 51,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "UL",
+   "CE"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "NbPhases",
+  "percorso": "ConfigStructure/InputSupply/NbPhases",
+  "pos": 52,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "InputCurrent",
+  "percorso": "ConfigStructure/InputSupply/InputCurrent",
+  "pos": 53,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "InputMenu",
+  "percorso": "ConfigStructure/InputSupply/InputMenu",
+  "pos": 74,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "Standard",
+   "DualPack"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "Out1Fuse",
+  "percorso": "ConfigStructure/InputSupply/Out1Fuse",
+  "pos": 83,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "F1",
+   "F2",
+   "F3",
+   "",
+   "",
+   "",
+   "Line1",
+   "Line2"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "Out2Fuse",
+  "percorso": "ConfigStructure/InputSupply/Out2Fuse",
+  "pos": 84,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "F1",
+   "F2",
+   "F3",
+   "",
+   "",
+   "",
+   "Line1",
+   "Line2"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "Out3Fuse",
+  "percorso": "ConfigStructure/InputSupply/Out3Fuse",
+  "pos": 85,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "F1",
+   "F2",
+   "F3",
+   "",
+   "",
+   "",
+   "Line1",
+   "Line2"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "Direct1Fuse",
+  "percorso": "ConfigStructure/InputSupply/Direct1Fuse",
+  "pos": 86,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "F1",
+   "F2",
+   "F3",
+   "",
+   "",
+   "",
+   "Line1",
+   "Line2"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "OutHtrFuse",
+  "percorso": "ConfigStructure/InputSupply/OutHtrFuse",
+  "pos": 87,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "F1",
+   "F2",
+   "F3",
+   "",
+   "",
+   "",
+   "Line1",
+   "Line2"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "F1Current",
+  "percorso": "ConfigStructure/InputSupply/F1Current",
+  "pos": 98,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "F2Current",
+  "percorso": "ConfigStructure/InputSupply/F2Current",
+  "pos": 99,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "F3Current",
+  "percorso": "ConfigStructure/InputSupply/F3Current",
+  "pos": 100,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "F1Line",
+  "percorso": "ConfigStructure/InputSupply/F1Line",
+  "pos": 104,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Line1",
+   "Line2"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "F2Line",
+  "percorso": "ConfigStructure/InputSupply/F2Line",
+  "pos": 105,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Line1",
+   "Line2"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "F3Line",
+  "percorso": "ConfigStructure/InputSupply/F3Line",
+  "pos": 106,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "Line1",
+   "Line2"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "FiltFreq",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/FiltFreq",
+  "pos": 3,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "FiltStart",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/FiltStart",
+  "pos": 4,
+  "lunghezza": 2,
+  "tipo": "ora",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "FiltDur",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/FiltDur",
+  "pos": 6,
+  "lunghezza": 2,
+  "tipo": "ora",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "FiltDur2",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/FiltDur2",
+  "pos": 23,
+  "lunghezza": 2,
+  "tipo": "ora",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "EconStart",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/EconStart",
+  "pos": 8,
+  "lunghezza": 2,
+  "tipo": "ora",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "EconDur",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/EconDur",
+  "pos": 10,
+  "lunghezza": 2,
+  "tipo": "ora",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "EconProgAvailable",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/EconProgAvailable",
+  "pos": 71,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "STANDARD",
+   "OUTSIDE_FILTER"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "UDProgEcon",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/UDProgEcon",
+  "pos": 82,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "EconControlableManually",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/EconControlableManually",
+  "pos": 72,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 2,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "SoakOnCustomKey",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/SoakOnCustomKey",
+  "pos": 72,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "OffOnCustomKey",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/OffOnCustomKey",
+  "pos": 72,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 1,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "CleanupOnCustomKey",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/CleanupOnCustomKey",
+  "pos": 72,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 3,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "MultiKeyOption",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/MultiKeyOption",
+  "pos": 76,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NoBlowerOnI2C",
+   "BlowerOnI2C"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "MasterSlave",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/MasterSlave",
+  "pos": 73,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "",
+   "Master",
+   "Slave"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "SlaveConfig",
+  "percorso": "ConfigStructure/SpaPackInternalOptions/SlaveConfig",
+  "pos": 75,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "TimeFormat",
+  "percorso": "ConfigStructure/MiscCfg/TimeFormat",
+  "pos": 34,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "AmPm",
+   "24h"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "AmbiantOHTrigADC",
+  "percorso": "ConfigStructure/MiscCfg/AmbiantOHTrigADC",
+  "pos": 64,
+  "lunghezza": 2,
+  "tipo": "word",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "Pump1UserAccess",
+  "percorso": "ConfigStructure/MiscCfg/Pump1UserAccess",
+  "pos": 81,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 1,
+  "valori": [
+   "BothSpeeds",
+   "HighSpeedOnly"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "SelfCleanMsg",
+  "percorso": "ConfigStructure/MiscCfg/SelfCleanMsg",
+  "pos": 81,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 4,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "BlowerKeyOption",
+  "percorso": "ConfigStructure/MiscCfg/BlowerKeyOption",
+  "pos": 81,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 5,
+  "valori": [
+   "FreePumpKey",
+   "LastPumpKey"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "HeaterSoftStart",
+  "percorso": "ConfigStructure/MiscCfg/HeaterSoftStart",
+  "pos": 81,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 6,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "HeaterSoftStop",
+  "percorso": "ConfigStructure/MiscCfg/HeaterSoftStop",
+  "pos": 81,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 7,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "KeypadTherapySupport",
+  "percorso": "ConfigStructure/MiscCfg/KeypadTherapySupport",
+  "pos": 43,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "CustomKeyEnabled",
+  "percorso": "ConfigStructure/MiscCfg/CustomKeyEnabled",
+  "pos": 43,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 1,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "ConfigChange",
+  "percorso": "ConfigStructure/MiscCfg/ConfigChange",
+  "pos": 43,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 2,
+  "valori": [
+   "NO_RESTRICTION",
+   "PASSWORD_PROTECTED"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "BreakerChange",
+  "percorso": "ConfigStructure/MiscCfg/BreakerChange",
+  "pos": 43,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 3,
+  "valori": [
+   "NO_RESTRICTION",
+   "PASSWORD_PROTECTED"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "KeypadBacklightColor",
+  "percorso": "ConfigStructure/MiscCfg/KeypadBacklightColor",
+  "pos": 43,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 4,
+  "valori": [
+   "OFF",
+   "RED",
+   "GREEN",
+   "YELLOW",
+   "BLUE",
+   "MAGENTA",
+   "CYAN",
+   "WHITE"
+  ],
+  "accesso": "ALL",
+  "usato_da": [
+   "keypad_backlight"
+  ]
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "KeypadBacklightEdit",
+  "percorso": "ConfigStructure/MiscCfg/KeypadBacklightEdit",
+  "pos": 43,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 7,
+  "valori": [
+   "Disable",
+   "Enable"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "CustomerID",
+  "percorso": "ConfigStructure/MiscCfg/CustomerID",
+  "pos": 44,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "Generic",
+   "Hydropool",
+   "EndlessPools",
+   "Wellis",
+   "Alps",
+   "Artesian",
+   "Arctic",
+   "Barefoot",
+   "Beachcomber",
+   "Bellagio",
+   "Leisure_Prod_Ind",
+   "Bullfrog",
+   "Coast",
+   "Dimension_one",
+   "Dynasty",
+   "Four_Wind",
+   "Hotspring",
+   "Jacuzzi",
+   "Jazzi",
+   "LA",
+   "Pro_Float",
+   "MAAX",
+   "Marquis",
+   "PDC",
+   "Premium_Leisure",
+   "Strong",
+   "Sunrans",
+   "Sunrise",
+   "SuperiorSpas",
+   "Spa_Industries",
+   "Viking",
+   "WWO_Whirlcare",
+   "Okeanos",
+   "Clearwater",
+   "Deluxe",
+   "Idol",
+   "Aspen",
+   "ThermoSpas",
+   "Titan_Spas",
+   "IberSpa",
+   "Master_Spas"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "QuickOffKeyEnable",
+  "percorso": "ConfigStructure/MiscCfg/QuickOffKeyEnable",
+  "pos": 45,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "InfoMsgConfig",
+  "percorso": "ConfigStructure/MiscCfg/InfoMsgConfig",
+  "pos": 45,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 2,
+  "valori": [
+   "HIDE_DETAILED_MSG",
+   "SHOW_ALL_MSG",
+   "",
+   ""
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "KeypadOptions4",
+  "percorso": "ConfigStructure/MiscCfg/KeypadOptions4",
+  "pos": 46,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "cfg",
+  "chiave": "DealerLockSupport",
+  "percorso": "ConfigStructure/MiscCfg/DealerLockSupport",
+  "pos": 47,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RhWaterTemp",
+  "percorso": "LogStructure/RealTimeTemp/RhWaterTemp",
+  "pos": 317,
+  "lunghezza": 2,
+  "tipo": "temp",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "Hours",
+  "percorso": "LogStructure/MiscStatus/Hours",
+  "pos": 256,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "StickDetected",
+  "percorso": "LogStructure/MiscStatus/StickDetected",
+  "pos": 274,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 6,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "Menu",
+  "percorso": "LogStructure/MiscStatus/Menu",
+  "pos": 319,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NORMAL",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "InstallerOpt",
+   "DealerOpt",
+   "AccessoryOpt",
+   "ConfigSelect",
+   "",
+   "StickBank"
+  ],
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "QuietState",
+  "percorso": "LogStructure/UserDemands/QuietState",
+  "pos": 257,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NOT_SET",
+   "DRAIN",
+   "SOAK",
+   "OFF"
+  ],
+  "accesso": "ALL",
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "UdP1",
+  "percorso": "LogStructure/UserDemands/UdP1",
+  "pos": 259,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 0,
+  "valori": [
+   "OFF",
+   "LO",
+   "HI"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "UdP2",
+  "percorso": "LogStructure/UserDemands/UdP2",
+  "pos": 259,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 2,
+  "valori": [
+   "OFF",
+   "LO",
+   "HI"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "UdP3",
+  "percorso": "LogStructure/UserDemands/UdP3",
+  "pos": 259,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 4,
+  "valori": [
+   "OFF",
+   "LO",
+   "HI"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "UdP4",
+  "percorso": "LogStructure/UserDemands/UdP4",
+  "pos": 259,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 6,
+  "valori": [
+   "OFF",
+   "LO",
+   "HI"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "UdP5",
+  "percorso": "LogStructure/UserDemands/UdP5",
+  "pos": 258,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 0,
+  "valori": [
+   "OFF",
+   "HI"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "UdBL",
+  "percorso": "LogStructure/UserDemands/UdBL",
+  "pos": 258,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 1,
+  "valori": [
+   "OFF",
+   "ON"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "UdL120",
+  "percorso": "LogStructure/UserDemands/UdL120",
+  "pos": 308,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "OFF",
+   "ON"
+  ],
+  "accesso": "ALL",
+  "usato_da": [
+   "light"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "UdLi",
+  "percorso": "LogStructure/UserDemands/UdLi",
+  "pos": 307,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "OFF",
+   "HI"
+  ],
+  "accesso": "ALL",
+  "usato_da": [
+   "const",
+   "light"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "UdAux",
+  "percorso": "LogStructure/UserDemands/UdAux",
+  "pos": 370,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "OFF",
+   "ON"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "UdPumpTime",
+  "percorso": "LogStructure/UserDemands/UdPumpTime",
+  "pos": 303,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "UdQuietTime",
+  "percorso": "LogStructure/UserDemands/UdQuietTime",
+  "pos": 304,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "UdLightTime",
+  "percorso": "LogStructure/UserDemands/UdLightTime",
+  "pos": 305,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "UdL120Time",
+  "percorso": "LogStructure/UserDemands/UdL120Time",
+  "pos": 306,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "UdAuxTime",
+  "percorso": "LogStructure/UserDemands/UdAuxTime",
+  "pos": 369,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "P1",
+  "percorso": "LogStructure/DeviceStatus/P1",
+  "pos": 261,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 0,
+  "valori": [
+   "OFF",
+   "HIGH",
+   "LOW"
+  ],
+  "accesso": null,
+  "usato_da": [
+   "async_facade",
+   "const",
+   "pump"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "P2",
+  "percorso": "LogStructure/DeviceStatus/P2",
+  "pos": 261,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 2,
+  "valori": [
+   "OFF",
+   "HIGH",
+   "LOW"
+  ],
+  "accesso": null,
+  "usato_da": [
+   "async_facade",
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "P3",
+  "percorso": "LogStructure/DeviceStatus/P3",
+  "pos": 261,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 4,
+  "valori": [
+   "OFF",
+   "HIGH",
+   "LOW"
+  ],
+  "accesso": null,
+  "usato_da": [
+   "async_facade",
+   "const",
+   "pump"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "P4",
+  "percorso": "LogStructure/DeviceStatus/P4",
+  "pos": 261,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 6,
+  "valori": [
+   "OFF",
+   "HIGH",
+   "LOW"
+  ],
+  "accesso": null,
+  "usato_da": [
+   "async_facade",
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "P5",
+  "percorso": "LogStructure/DeviceStatus/P5",
+  "pos": 260,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 0,
+  "valori": [
+   "OFF",
+   "HIGH"
+  ],
+  "accesso": null,
+  "usato_da": [
+   "async_facade",
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "BL",
+  "percorso": "LogStructure/DeviceStatus/BL",
+  "pos": 260,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 1,
+  "valori": [
+   "OFF",
+   "ON"
+  ],
+  "accesso": null,
+  "usato_da": [
+   "async_facade",
+   "blower",
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "CP",
+  "percorso": "LogStructure/DeviceStatus/CP",
+  "pos": 260,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 2,
+  "valori": [
+   "OFF",
+   "ON"
+  ],
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "O3",
+  "percorso": "LogStructure/DeviceStatus/O3",
+  "pos": 260,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 3,
+  "valori": [
+   "OFF",
+   "ON"
+  ],
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "L120",
+  "percorso": "LogStructure/DeviceStatus/L120",
+  "pos": 260,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 4,
+  "valori": [
+   "OFF",
+   "ON"
+  ],
+  "accesso": null,
+  "usato_da": [
+   "light"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "MSTR_HEATER",
+  "percorso": "LogStructure/DeviceStatus/MSTR_HEATER",
+  "pos": 260,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 5,
+  "valori": [
+   "OFF",
+   "ON"
+  ],
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SLV_HEATER",
+  "percorso": "LogStructure/DeviceStatus/SLV_HEATER",
+  "pos": 260,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 6,
+  "valori": [
+   "OFF",
+   "ON"
+  ],
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "LockMode",
+  "percorso": "LogStructure/DeviceStatus/LockMode",
+  "pos": 310,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "UNLOCK",
+   "PARTIAL",
+   "FULL"
+  ],
+  "accesso": "ALL",
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "DealerLockStatus",
+  "percorso": "LogStructure/DeviceStatus/DealerLockStatus",
+  "pos": 364,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "UNLOCK",
+   "PARTIAL",
+   "FULL"
+  ],
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "DealerLockSeed",
+  "percorso": "LogStructure/DeviceStatus/DealerLockSeed",
+  "pos": 365,
+  "lunghezza": 2,
+  "tipo": "word",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "DealerLockKey",
+  "percorso": "LogStructure/DeviceStatus/DealerLockKey",
+  "pos": 367,
+  "lunghezza": 2,
+  "tipo": "word",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "FilterAccess",
+  "percorso": "LogStructure/RemoteCommands/FilterAccess",
+  "pos": 262,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 0,
+  "valori": [
+   "INTERNAL",
+   "REMOTE"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RemoteFiltAction",
+  "percorso": "LogStructure/RemoteCommands/RemoteFiltAction",
+  "pos": 263,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "IDLE",
+   "STOP",
+   "START",
+   "NEW",
+   "ACTIVE"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RemoteFiltDur",
+  "percorso": "LogStructure/RemoteCommands/RemoteFiltDur",
+  "pos": 264,
+  "lunghezza": 2,
+  "tipo": "ora",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RemoteFiltDurPerDay",
+  "percorso": "LogStructure/RemoteCommands/RemoteFiltDurPerDay",
+  "pos": 266,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "EconomyAccess",
+  "percorso": "LogStructure/RemoteCommands/EconomyAccess",
+  "pos": 262,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 2,
+  "valori": [
+   "INTERNAL",
+   "REMOTE"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RemoteEconAction",
+  "percorso": "LogStructure/RemoteCommands/RemoteEconAction",
+  "pos": 267,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "IDLE",
+   "STOP",
+   "START",
+   "NEW",
+   "ACTIVE"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RemoteEconDur",
+  "percorso": "LogStructure/RemoteCommands/RemoteEconDur",
+  "pos": 268,
+  "lunghezza": 2,
+  "tipo": "ora",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RemoteConfigIndex",
+  "percorso": "LogStructure/RemoteCommands/RemoteConfigIndex",
+  "pos": 270,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RemoteNbOfPhases",
+  "percorso": "LogStructure/RemoteCommands/RemoteNbOfPhases",
+  "pos": 271,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RemoteBreakerIndex",
+  "percorso": "LogStructure/RemoteCommands/RemoteBreakerIndex",
+  "pos": 272,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "Clean",
+  "percorso": "LogStructure/FilterStatus/Clean",
+  "pos": 273,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "Purge",
+  "percorso": "LogStructure/FilterStatus/Purge",
+  "pos": 273,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 2,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "FiltSuspendByUD",
+  "percorso": "LogStructure/FilterStatus/FiltSuspendByUD",
+  "pos": 273,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 3,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "FiltSuspendedByOT",
+  "percorso": "LogStructure/FilterStatus/FiltSuspendedByOT",
+  "pos": 273,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 4,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "FiltSuspendedByErr",
+  "percorso": "LogStructure/FilterStatus/FiltSuspendedByErr",
+  "pos": 273,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 5,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "CPOT",
+  "percorso": "LogStructure/FilterStatus/CPOT",
+  "pos": 274,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 2,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SwmPurgeSusp",
+  "percorso": "LogStructure/SWMStatus/SwmPurgeSusp",
+  "pos": 282,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 3,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SwmPurge",
+  "percorso": "LogStructure/SWMStatus/SwmPurge",
+  "pos": 282,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 5,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SwmActive",
+  "percorso": "LogStructure/SWMStatus/SwmActive",
+  "pos": 282,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 6,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "SwmRisk",
+  "percorso": "LogStructure/SWMStatus/SwmRisk",
+  "pos": 313,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NO",
+   "LO",
+   "MED",
+   "HI",
+   "EXTREME"
+  ],
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveSwmPurge",
+  "percorso": "LogStructure/SWMStatus/SlaveSwmPurge",
+  "pos": 353,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 5,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveSwmActive",
+  "percorso": "LogStructure/SWMStatus/SlaveSwmActive",
+  "pos": 353,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 6,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SwmAdc",
+  "percorso": "LogStructure/SWMStatus/SwmAdc",
+  "pos": 355,
+  "lunghezza": 2,
+  "tipo": "word",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "OverTemp",
+  "percorso": "LogStructure/RegulationStatus/OverTemp",
+  "pos": 274,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 1,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RealSetPointG",
+  "percorso": "LogStructure/RegulationStatus/RealSetPointG",
+  "pos": 275,
+  "lunghezza": 2,
+  "tipo": "temp",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "DisplayedTempG",
+  "percorso": "LogStructure/RegulationStatus/DisplayedTempG",
+  "pos": 277,
+  "lunghezza": 2,
+  "tipo": "temp",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "Heating",
+  "percorso": "LogStructure/RegulationStatus/Heating",
+  "pos": 260,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 5,
+  "valori": [
+   "",
+   "Heating",
+   "Heating",
+   "Heating"
+  ],
+  "accesso": null,
+  "usato_da": [
+   "const",
+   "heater",
+   "simulator_action"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "TempNotValid",
+  "percorso": "LogStructure/RegulationStatus/TempNotValid",
+  "pos": 279,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 2,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "CheckFlo",
+  "percorso": "LogStructure/RegulationStatus/CheckFlo",
+  "pos": 280,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 2,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "ProgEconActive",
+  "percorso": "LogStructure/RegulationStatus/ProgEconActive",
+  "pos": 281,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 1,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "EconActive",
+  "percorso": "LogStructure/RegulationStatus/EconActive",
+  "pos": 281,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 2,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveOverTemp",
+  "percorso": "LogStructure/RegulationStatus/SlaveOverTemp",
+  "pos": 352,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 1,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "ThermFuseErr",
+  "percorso": "LogStructure/ErrorMessages/ThermFuseErr",
+  "pos": 274,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 3,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "ThermistanceErr",
+  "percorso": "LogStructure/ErrorMessages/ThermistanceErr",
+  "pos": 282,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "AmbiantOHLevel2",
+  "percorso": "LogStructure/ErrorMessages/AmbiantOHLevel2",
+  "pos": 282,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 1,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "KinPumpOff",
+  "percorso": "LogStructure/ErrorMessages/KinPumpOff",
+  "pos": 283,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 2,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RegOverHeat",
+  "percorso": "LogStructure/ErrorMessages/RegOverHeat",
+  "pos": 283,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 3,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "P1HStuck",
+  "percorso": "LogStructure/ErrorMessages/P1HStuck",
+  "pos": 284,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 3,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "P2HStuck",
+  "percorso": "LogStructure/ErrorMessages/P2HStuck",
+  "pos": 284,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 4,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "HeaterStuck",
+  "percorso": "LogStructure/ErrorMessages/HeaterStuck",
+  "pos": 284,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 5,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RelayStuck",
+  "percorso": "LogStructure/ErrorMessages/RelayStuck",
+  "pos": 284,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 6,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveP1HStuck",
+  "percorso": "LogStructure/ErrorMessages/SlaveP1HStuck",
+  "pos": 350,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 3,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveP2HStuck",
+  "percorso": "LogStructure/ErrorMessages/SlaveP2HStuck",
+  "pos": 350,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 4,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveHtrStuck",
+  "percorso": "LogStructure/ErrorMessages/SlaveHtrStuck",
+  "pos": 350,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 5,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveRelayStuck",
+  "percorso": "LogStructure/ErrorMessages/SlaveRelayStuck",
+  "pos": 350,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 6,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveKinPumpOff",
+  "percorso": "LogStructure/ErrorMessages/SlaveKinPumpOff",
+  "pos": 351,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 2,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveRegOverHeat",
+  "percorso": "LogStructure/ErrorMessages/SlaveRegOverHeat",
+  "pos": 351,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 3,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveThermFuseErr",
+  "percorso": "LogStructure/ErrorMessages/SlaveThermFuseErr",
+  "pos": 352,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 3,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveThermistanceErr",
+  "percorso": "LogStructure/ErrorMessages/SlaveThermistanceErr",
+  "pos": 353,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveAmbiantOHLevel2",
+  "percorso": "LogStructure/ErrorMessages/SlaveAmbiantOHLevel2",
+  "pos": 353,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 1,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveMissingErr",
+  "percorso": "LogStructure/ErrorMessages/SlaveMissingErr",
+  "pos": 354,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RhFloDetected",
+  "percorso": "LogStructure/InthermStatus/RhFloDetected",
+  "pos": 280,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RhHwHL",
+  "percorso": "LogStructure/InthermStatus/RhHwHL",
+  "pos": 283,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RhRegProbeErr",
+  "percorso": "LogStructure/InthermStatus/RhRegProbeErr",
+  "pos": 283,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 1,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RhRegSlope",
+  "percorso": "LogStructure/InthermStatus/RhRegSlope",
+  "pos": 283,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 4,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RhHrKinNoFlo",
+  "percorso": "LogStructure/InthermStatus/RhHrKinNoFlo",
+  "pos": 309,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "RhNoFloXTries",
+  "percorso": "LogStructure/InthermStatus/RhNoFloXTries",
+  "pos": 309,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 1,
+  "valori": [
+   "",
+   "RhNoFloXTries",
+   "RhNoFloXTries",
+   "RhNoFloXTries"
+  ],
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "inTCipDelay",
+  "percorso": "LogStructure/InthermStatus/inTCipDelay",
+  "pos": 311,
+  "lunghezza": 2,
+  "tipo": "word",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveFloDetected",
+  "percorso": "LogStructure/InthermStatus/SlaveFloDetected",
+  "pos": 314,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveKinNoFloErr",
+  "percorso": "LogStructure/InthermStatus/SlaveKinNoFloErr",
+  "pos": 315,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveNoFloErr",
+  "percorso": "LogStructure/InthermStatus/SlaveNoFloErr",
+  "pos": 315,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 1,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveHLErr",
+  "percorso": "LogStructure/InthermStatus/SlaveHLErr",
+  "pos": 351,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 0,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveRegProbeErr",
+  "percorso": "LogStructure/InthermStatus/SlaveRegProbeErr",
+  "pos": 351,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 1,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SlaveRegSlope",
+  "percorso": "LogStructure/InthermStatus/SlaveRegSlope",
+  "pos": 351,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 4,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackBootID",
+  "percorso": "LogStructure/PackInfo/PackBootID",
+  "pos": 285,
+  "lunghezza": 2,
+  "tipo": "word",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackBootRev",
+  "percorso": "LogStructure/PackInfo/PackBootRev",
+  "pos": 287,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackBootRel",
+  "percorso": "LogStructure/PackInfo/PackBootRel",
+  "pos": 288,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackType",
+  "percorso": "LogStructure/PackInfo/PackType",
+  "pos": 289,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "Unknown",
+   "inXE",
+   "MasIBC",
+   "MIA",
+   "DJS4",
+   "inClear",
+   "inXM",
+   "K600",
+   "inTerface",
+   "inTouch",
+   "inYT",
+   "K800",
+   "inYJ"
+  ],
+  "accesso": null,
+  "usato_da": [
+   "async_spa",
+   "const",
+   "simulator"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackMemRange",
+  "percorso": "LogStructure/PackInfo/PackMemRange",
+  "pos": 290,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 0,
+  "valori": [
+   "16K",
+   "32K",
+   "48K",
+   "64K"
+  ],
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackRegion",
+  "percorso": "LogStructure/PackInfo/PackRegion",
+  "pos": 290,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 2,
+  "valori": [
+   "UL",
+   "CE"
+  ],
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackXeP22BL",
+  "percorso": "LogStructure/PackInfo/PackXeP22BL",
+  "pos": 290,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 3,
+  "valori": [
+   "BL",
+   "P22"
+  ],
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackXeOutputs",
+  "percorso": "LogStructure/PackInfo/PackXeOutputs",
+  "pos": 290,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 4,
+  "valori": [
+   "5OP",
+   "3OP"
+  ],
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackXeCEAccOnFuse2",
+  "percorso": "LogStructure/PackInfo/PackXeCEAccOnFuse2",
+  "pos": 290,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 5,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackNoInFlo",
+  "percorso": "LogStructure/PackInfo/PackNoInFlo",
+  "pos": 290,
+  "lunghezza": 1,
+  "tipo": "bool",
+  "bit": 6,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackFuse1Rating",
+  "percorso": "LogStructure/PackInfo/PackFuse1Rating",
+  "pos": 290,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": 7,
+  "valori": [
+   "25A",
+   "30A"
+  ],
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackCoreID",
+  "percorso": "LogStructure/PackInfo/PackCoreID",
+  "pos": 291,
+  "lunghezza": 2,
+  "tipo": "word",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackCoreRev",
+  "percorso": "LogStructure/PackInfo/PackCoreRev",
+  "pos": 293,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackCoreRel",
+  "percorso": "LogStructure/PackInfo/PackCoreRel",
+  "pos": 294,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackConfigLib",
+  "percorso": "LogStructure/PackInfo/PackConfigLib",
+  "pos": 295,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "async_spa"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackStatusLib",
+  "percorso": "LogStructure/PackInfo/PackStatusLib",
+  "pos": 296,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "async_spa"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackConfID",
+  "percorso": "LogStructure/PackInfo/PackConfID",
+  "pos": 297,
+  "lunghezza": 2,
+  "tipo": "word",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "async_spa",
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackConfRev",
+  "percorso": "LogStructure/PackInfo/PackConfRev",
+  "pos": 299,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackConfRel",
+  "percorso": "LogStructure/PackInfo/PackConfRel",
+  "pos": 300,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": [
+   "const"
+  ]
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackNumberOfConf",
+  "percorso": "LogStructure/PackInfo/PackNumberOfConf",
+  "pos": 301,
+  "lunghezza": 2,
+  "tipo": "word",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "PackLogTrig",
+  "percorso": "LogStructure/PackInfo/PackLogTrig",
+  "pos": 316,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "Restricted",
+   "Full"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "KeypadType",
+  "percorso": "LogStructure/PackInfo/KeypadType",
+  "pos": 357,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "K200",
+   "K400",
+   "K85",
+   "K8",
+   "K4",
+   "K5",
+   "K600LE",
+   "K100",
+   "K800",
+   "",
+   "",
+   "",
+   "K600HE",
+   "K300",
+   "INVALID_TYPE"
+  ],
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "KeypadID",
+  "percorso": "LogStructure/PackInfo/KeypadID",
+  "pos": 358,
+  "lunghezza": 2,
+  "tipo": "word",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "KeypadRev",
+  "percorso": "LogStructure/PackInfo/KeypadRev",
+  "pos": 360,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "KeypadRel",
+  "percorso": "LogStructure/PackInfo/KeypadRel",
+  "pos": 361,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": null,
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SOut1",
+  "percorso": "LogStructure/SlaveHCOutputConfig/SOut1",
+  "pos": 320,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "P1H",
+   "P1L",
+   "P2H",
+   "P2L",
+   "P3H",
+   "P3L",
+   "P4H",
+   "P4L",
+   "P5",
+   "BLO",
+   "CP",
+   "O3",
+   "L120",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "FullOn",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "AUX"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SOut2",
+  "percorso": "LogStructure/SlaveHCOutputConfig/SOut2",
+  "pos": 321,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "P1H",
+   "P1L",
+   "P2H",
+   "P2L",
+   "P3H",
+   "P3L",
+   "P4H",
+   "P4L",
+   "P5",
+   "BLO",
+   "CP",
+   "O3",
+   "L120",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "FullOn",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "AUX"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SOut3",
+  "percorso": "LogStructure/SlaveHCOutputConfig/SOut3",
+  "pos": 322,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "P1H",
+   "P1L",
+   "P2H",
+   "P2L",
+   "P3H",
+   "P3L",
+   "P4H",
+   "P4L",
+   "P5",
+   "BLO",
+   "CP",
+   "O3",
+   "L120",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "FullOn",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "AUX"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SOut4",
+  "percorso": "LogStructure/SlaveHCOutputConfig/SOut4",
+  "pos": 323,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "P1H",
+   "P1L",
+   "P2H",
+   "P2L",
+   "P3H",
+   "P3L",
+   "P4H",
+   "P4L",
+   "P5",
+   "BLO",
+   "CP",
+   "O3",
+   "L120",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "FullOn",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "AUX"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SOut5",
+  "percorso": "LogStructure/SlaveHCOutputConfig/SOut5",
+  "pos": 324,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "P1H",
+   "P1L",
+   "P2H",
+   "P2L",
+   "P3H",
+   "P3L",
+   "P4H",
+   "P4L",
+   "P5",
+   "BLO",
+   "CP",
+   "O3",
+   "L120",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "FullOn",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "AUX"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SOutHtr",
+  "percorso": "LogStructure/SlaveHCOutputConfig/SOutHtr",
+  "pos": 326,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "HTR"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SOut1Cur",
+  "percorso": "LogStructure/SlaveHCOutputConfig/SOut1Cur",
+  "pos": 327,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SOut2Cur",
+  "percorso": "LogStructure/SlaveHCOutputConfig/SOut2Cur",
+  "pos": 328,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SOut3Cur",
+  "percorso": "LogStructure/SlaveHCOutputConfig/SOut3Cur",
+  "pos": 329,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SOut4Cur",
+  "percorso": "LogStructure/SlaveHCOutputConfig/SOut4Cur",
+  "pos": 330,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SOut5Cur",
+  "percorso": "LogStructure/SlaveHCOutputConfig/SOut5Cur",
+  "pos": 331,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SOutHtrCur",
+  "percorso": "LogStructure/SlaveHCOutputConfig/SOutHtrCur",
+  "pos": 333,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SDirect",
+  "percorso": "LogStructure/SlaveLCOutputConfig/SDirect",
+  "pos": 325,
+  "lunghezza": 1,
+  "tipo": "enum",
+  "bit": null,
+  "valori": [
+   "NA",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "CP"
+  ],
+  "accesso": "ALL",
+  "usato_da": []
+ },
+ {
+  "blocco": "log",
+  "chiave": "SDirectCur",
+  "percorso": "LogStructure/SlaveLCOutputConfig/SDirectCur",
+  "pos": 332,
+  "lunghezza": 1,
+  "tipo": "byte",
+  "bit": null,
+  "valori": null,
+  "accesso": "ALL",
+  "usato_da": []
+ }
+]

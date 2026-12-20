@@ -1,0 +1,137 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "in.touch2 spa",
+        "description": "IP address of the in.touch2 module. The connection stays on the local network: no cloud.",
+        "data": {
+          "address": "IP address"
+        }
+      },
+      "pick": {
+        "title": "Choose the spa",
+        "data": {
+          "identifier": "Spa"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "This is not a valid IP address.",
+      "no_spa": "No spa answered at this address."
+    },
+    "abort": {
+      "already_configured": "This spa is already configured."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "thermal_fuse_error": {
+        "name": "Thermal fuse error"
+      },
+      "probe_error": {
+        "name": "Temperature probe error"
+      },
+      "overheat_error": {
+        "name": "Overheat error"
+      },
+      "regulation_probe_error": {
+        "name": "Regulation probe error"
+      },
+      "temperature_not_valid": {
+        "name": "Temperature not valid"
+      },
+      "water_too_hot": {
+        "name": "Water too hot"
+      },
+      "heater_relay_stuck": {
+        "name": "Heater relay stuck"
+      },
+      "relay_stuck": {
+        "name": "Relay stuck"
+      },
+      "pump_1_high_speed_relay_stuck": {
+        "name": "Pump 1 high speed relay stuck"
+      },
+      "pump_2_high_speed_relay_stuck": {
+        "name": "Pump 2 high speed relay stuck"
+      },
+      "ambient_overheat": {
+        "name": "Ambient overheat"
+      },
+      "filtration_suspended_by_error": {
+        "name": "Filtration suspended by an error"
+      },
+      "filtration_suspended_by_use": {
+        "name": "Filtration suspended by use"
+      },
+      "filtration_suspended_by_overheat": {
+        "name": "Filtration suspended by overheat"
+      },
+      "economy_program_enabled": {
+        "name": "Economy program enabled"
+      },
+      "economy_program_running": {
+        "name": "Economy program running"
+      }
+    },
+    "sensor": {
+      "filtration_cycles": {
+        "name": "Filtration cycles per day"
+      },
+      "filtration_start": {
+        "name": "Filtration start"
+      },
+      "filtration_duration": {
+        "name": "Filtration duration"
+      },
+      "economy_start": {
+        "name": "Economy program start"
+      },
+      "economy_duration": {
+        "name": "Economy program duration"
+      },
+      "economy_type": {
+        "name": "Economy program type"
+      },
+      "economy_program_available": {
+        "name": "Economy program available"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "settings": {
+        "data": {
+          "show_ping": "Show the ping sensor (larger log)",
+          "min_target_temperature": "Lowest target temperature (°C, optional)",
+          "max_target_temperature": "Highest target temperature (°C, optional)"
+        },
+        "description": "The target temperature range can only be narrowed: the spa's own limits always apply. Nothing is written to the spa."
+      },
+      "init": {
+        "title": "Options",
+        "menu_options": {
+          "settings": "Settings",
+          "migrate_gecko": "Take over the entities of the Gecko integration"
+        }
+      },
+      "migrate_gecko": {
+        "title": "Take over the Gecko entities",
+        "description": "The Gecko integration entry “{gecko}” has the same spa, with {count} entities. They move to this integration and keep their entity id, name, icon, area and history, so dashboards and automations keep working. The entities this integration had made for the same things are removed; its other entities are renamed after the device name.\n\nFirst disable “{gecko}” (Settings → Devices & services → Gecko → ⋮ → Disable). It stays disabled afterwards and can be deleted. A backup of Home Assistant before this step is a good idea."
+      }
+    },
+    "error": {
+      "invalid_range": "The lowest temperature must be below the highest.",
+      "gecko_loaded": "The Gecko integration is still running: disable it first."
+    },
+    "abort": {
+      "migrated": "Done: {moved} entities taken over, {renamed} renamed. The integration is reloading.",
+      "no_gecko": "No Gecko integration entry has this spa."
+    }
+  },
+  "exceptions": {
+    "target_out_of_range": {
+      "message": "{value} is outside the allowed range {low}–{high}."
+    }
+  }
+}

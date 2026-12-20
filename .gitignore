@@ -1,0 +1,22 @@
+# Python and tools
+.venv/
+.venv-ha/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.DS_Store
+node_modules/
+
+# Local only: notes, editor/agent settings, upstream clones used as
+# reference, backups taken from Home Assistant, design sketches.
+CLAUDE.md
+.claude/
+.nwave/
+gecko-home-assistant/
+geckolib/
+backup_ha/
+docs/bozzett*
+tools/costruisci_bozzetto_3d.py

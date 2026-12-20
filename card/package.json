@@ -1,0 +1,18 @@
+{
+  "name": "intouch2-spa-card",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lovelace card for the in.touch2 Spa integration",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch"
+  },
+  "dependencies": {
+    "three": "0.147.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}

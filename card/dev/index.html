@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>intouch2-spa-card · prova</title>
+<style>
+  :root{--primary-color:#03a9f4;--rgb-primary-color:3,169,244;--primary-text-color:#212121;--secondary-text-color:#727272;--divider-color:#e0e0e0;--card-background-color:#fff;--warning-color:#ff9800;--error-color:#db4437;--success-color:#43a047}
+  body{margin:0;background:#fafafa;font:15px/1.5 Roboto,system-ui,sans-serif;padding:12px;max-width:520px}
+  ha-card{display:block;background:var(--card-background-color);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+  #log{font:12px monospace;color:#555;white-space:pre-wrap;margin-top:12px}
+</style>
+</head>
+<body>
+<div id="host"></div>
+<div id="log"></div>
+<script type="module">
+// Fake Home Assistant: the entities of the simulated inYJ spa, with services
+// that change the states, so the card can be tried without a real HA.
+customElements.define("ha-card", class extends HTMLElement {});
+customElements.define("ha-icon", class extends HTMLElement {
+  static get observedAttributes() { return ["icon"]; }
+  attributeChangedCallback() { const m = { "mdi:pump": "🫧", "mdi:lightbulb": "💡", "mdi:leaf": "🍃", "mdi:power-standby": "⏻", "mdi:lock": "🔓", "mdi:brightness-6": "☀️", "mdi:arrow-collapse": "⤡", "mdi:arrow-expand": "⤢", "mdi:fire": "🔥" }; this.textContent = m[this.getAttribute("icon")] || "•"; this.style.fontSize = "20px"; }
+});
+
+const dev = "dev1";
+const S = (entity_id, state, attributes = {}) => ({ entity_id, state, attributes: { friendly_name: "Spa " + entity_id.split(".")[1].replace(/^spa_/, "").replace(/_/g, " "), ...attributes } });
+const states = {};
+for (const s of [
+  S("climate.spa_heater", "auto", { current_temperature: 35.5, temperature: 37, min_temp: 26, max_temp: 40, target_temp_step: 0.5, hvac_action: "heating", preset_modes: ["Away From Home", "Standard", "Energy Saving", "Super Energy Saving", "Weekender"], preset_mode: "Standard" }),
+  S("water_heater.spa_heater", "Heating", { current_temperature: 35.5, temperature: 37 }),
+  S("light.spa_light", "off"),
+  S("fan.spa_pump_1", "off", { preset_modes: ["OFF", "LO", "HI"], preset_mode: "OFF" }),
+  S("switch.spa_economy_mode", "off", { friendly_name: "Spa Economy Mode" }),
+  S("switch.spa_standby", "off", { friendly_name: "Spa Standby" }),
+  S("select.spa_lock_mode", "Unlocked", { friendly_name: "Spa Lock Mode" }),
+  S("select.spa_keypad_backlight", "On", { friendly_name: "Spa Keypad Backlight" }),
+  S("binary_sensor.spa_thermal_fuse_error", "off", { device_class: "problem", friendly_name: "Spa Thermal fuse error" }),
+  S("binary_sensor.spa_relay_stuck", "off", { device_class: "problem", friendly_name: "Spa Relay stuck" }),
+  S("sensor.spa_filtration_cycles_per_day", "2"),
+  S("sensor.spa_filtration_start", "02:00"),
+  S("sensor.spa_filtration_duration", "120", { unit_of_measurement: "min" }),
+  S("sensor.spa_rinse_filter_due", new Date(Date.now() + 3 * 864e5).toISOString(), { device_class: "timestamp", friendly_name: "Spa Rinse filter due" }),
+  S("sensor.spa_clean_filter_due", new Date(Date.now() + 46 * 864e5).toISOString(), { device_class: "timestamp", friendly_name: "Spa Clean filter due" }),
+]) states[s.entity_id] = s;
+const tk = { "sensor.spa_filtration_cycles_per_day": "filtration_cycles", "sensor.spa_filtration_start": "filtration_start", "sensor.spa_filtration_duration": "filtration_duration" };
+const entities = Object.fromEntries(Object.keys(states).map((id) => [id, { entity_id: id, device_id: dev, platform: "intouch2_spa", translation_key: tk[id] }]));
+
+const log = (t) => (document.getElementById("log").textContent = t + "\n" + document.getElementById("log").textContent);
+let hass, card;
+function push() {
+  hass = { states: { ...states }, entities, devices: { [dev]: { name: "Spa" } }, locale: { language: "it" }, config: { unit_system: { temperature: "°C" } }, callService };
+  card.hass = hass;
+}
+function set(id, state, attrs = {}) { states[id] = { ...states[id], state, attributes: { ...states[id].attributes, ...attrs } }; }
+async function callService(domain, service, data) {
+  log(`${domain}.${service} ${JSON.stringify(data)}`);
+  const id = data.entity_id, s = states[id];
+  if (service === "toggle") set(id, s.state === "on" ? "off" : "on");
+  if (service === "turn_off") set(id, "off", domain === "fan" ? { preset_mode: "OFF" } : {});
+  if (service === "turn_on") set(id, "on");
+  if (service === "set_preset_mode" && domain === "fan") set(id, "on", { preset_mode: data.preset_mode });
+  if (service === "set_preset_mode" && domain === "climate") set(id, s.state, { preset_mode: data.preset_mode });
+  if (service === "set_temperature") set(id, s.state, { temperature: data.temperature });
+  setTimeout(push, 150);
+}
+window.fake = { set, push, states };
+const params = new URLSearchParams(location.search);
+await import("../../custom_components/intouch2_spa/frontend/dist/intouch2-spa-card.js");
+card = document.createElement("intouch2-spa-card");
+card.setConfig({ model: params.get("model") || "mars", cladding: params.get("cladding") || "anthracite", floor: params.get("floor") || "stone", backdrop: params.get("backdrop") || "evening" });
+document.getElementById("host").appendChild(card);
+push();
+</script>
+</body>
+</html>
