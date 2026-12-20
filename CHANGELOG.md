@@ -2,6 +2,8 @@
 
 ## 0.1.3
 
+- README: installation by One-click button (My Home Assistant), HACS custom
+  repository, and manual copy from a local download; how to add the card.
 - Card: Mars now follows the top view of its product page (loungers head to
   head on the short wall, one seat at the other end) and has its 37 jets drawn
   one by one, with the bubbles rising from them.

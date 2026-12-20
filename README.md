@@ -45,17 +45,49 @@ in.touch 3 or other cloud-only Gecko modules, which geckolib does not support.
 
 ## Installation
 
-### HACS
+The card is part of the integration: installing the integration installs the
+card, there is nothing else to download.
+
+### One click (My Home Assistant)
+
+If you have [HACS](https://hacs.xyz) installed, this button opens your Home
+Assistant on the page of this repository, ready to download (it asks for the
+address of your Home Assistant the first time):
+
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=giannisigalotti&repository=ha-intouch2-spa&category=integration)
+
+Press **Download**, then restart Home Assistant. After the restart this second
+button starts the setup:
+
+[![Open your Home Assistant instance and start setting up the integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=intouch2_spa)
+
+### HACS, by hand (custom repository)
 
 1. HACS → ⋮ → *Custom repositories* → add
    `https://github.com/giannisigalotti/ha-intouch2-spa`, category
    *Integration*.
 2. Download **in.touch2 Spa** and restart Home Assistant.
 
-### Manual
+### Manual, from a local copy
 
-Copy `custom_components/intouch2_spa` into the `custom_components` folder of
-your Home Assistant configuration and restart.
+1. Download the latest release from the
+   [Releases page](https://github.com/giannisigalotti/ha-intouch2-spa/releases)
+   (Source code, zip) and unpack it on your computer.
+2. Copy the folder `custom_components/intouch2_spa` into the
+   `custom_components` folder of your Home Assistant configuration (the one with
+   `configuration.yaml`). Use the Samba or SSH add-on, or the File editor. If
+   the `custom_components` folder does not exist, create it.
+3. Restart Home Assistant.
+
+To update by hand, replace the whole `intouch2_spa` folder with the new one and
+restart.
+
+### Add the card to a dashboard
+
+After the restart, open a dashboard → *Edit* → *Add card* → **in.touch2 Spa**,
+and choose the spa and its model. If the card is not in the list, reload the
+page (in the companion app: Settings → Companion app → Debugging → Reset
+frontend cache). All options are in [the card guide](docs/card.md).
 
 ## Setup
 

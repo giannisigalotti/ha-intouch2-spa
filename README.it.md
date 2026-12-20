@@ -51,17 +51,50 @@ supporta.
 
 ## Installazione
 
-### HACS
+La card fa parte dell'integrazione: installando l'integrazione si installa
+anche la card, non c'è altro da scaricare.
+
+### Con un clic (My Home Assistant)
+
+Se hai [HACS](https://hacs.xyz) installato, questo pulsante apre il tuo Home
+Assistant sulla pagina di questo repository, pronto per il download (la prima
+volta chiede l'indirizzo del tuo Home Assistant):
+
+[![Apri il tuo Home Assistant e questo repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=giannisigalotti&repository=ha-intouch2-spa&category=integration)
+
+Premi **Scarica**, poi riavvia Home Assistant. Dopo il riavvio questo secondo
+pulsante avvia la configurazione:
+
+[![Apri il tuo Home Assistant e avvia la configurazione dell'integrazione.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=intouch2_spa)
+
+### HACS, a mano (repository personalizzato)
 
 1. HACS → ⋮ → *Archivi digitali personalizzati* → aggiungi
    `https://github.com/giannisigalotti/ha-intouch2-spa`, categoria
    *Integrazione*.
 2. Scarica **in.touch2 Spa** e riavvia Home Assistant.
 
-### A mano
+### Manuale, da una copia locale
 
-Copia `custom_components/intouch2_spa` nella cartella `custom_components`
-della configurazione di Home Assistant e riavvia.
+1. Scarica l'ultima release dalla
+   [pagina delle Release](https://github.com/giannisigalotti/ha-intouch2-spa/releases)
+   (Source code, zip) e decomprimila sul computer.
+2. Copia la cartella `custom_components/intouch2_spa` dentro la cartella
+   `custom_components` della configurazione di Home Assistant (quella con
+   `configuration.yaml`). Usa il componente Samba o SSH, oppure File editor. Se
+   la cartella `custom_components` non esiste, creala.
+3. Riavvia Home Assistant.
+
+Per aggiornare a mano, sostituisci l'intera cartella `intouch2_spa` con quella
+nuova e riavvia.
+
+### Aggiungere la card a una dashboard
+
+Dopo il riavvio apri una dashboard → *Modifica* → *Aggiungi card* →
+**in.touch2 Spa** e scegli la spa e il modello. Se la card non è nell'elenco,
+ricarica la pagina (nell'app companion: Impostazioni → App companion → Debug →
+Reimposta la cache del frontend). Tutte le opzioni sono nella
+[guida alla card](docs/card.it.md).
 
 ## Configurazione
 
