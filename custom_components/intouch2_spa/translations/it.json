@@ -168,14 +168,14 @@
       "light_timeout": {
         "name": "Spegnimento automatico luce"
       },
-      "pump_request_timer": {
-        "name": "Timer richiesta pompa"
+      "pump_time_left": {
+        "name": "Tempo rimasto pompa"
       },
-      "light_request_timer": {
-        "name": "Timer richiesta luce"
+      "light_time_left": {
+        "name": "Tempo rimasto luce"
       },
-      "standby_request_timer": {
-        "name": "Timer richiesta standby"
+      "standby_time_left": {
+        "name": "Tempo rimasto standby"
       }
     },
     "light": {

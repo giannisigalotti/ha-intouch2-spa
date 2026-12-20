@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The pump and light timers are now "time left" sensors in minutes (confirmed on
+  a real spa: they count down); the standby one stays off by default.
+
 ## 0.1.1
 
 - Entity names that come from geckolib ("Pump 1", "Heater", "Rinse filter

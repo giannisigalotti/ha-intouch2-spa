@@ -154,27 +154,27 @@ SENSORS: tuple[SpaSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfTime.MINUTES,
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
-    # Counters of the requests made by the user (pump, light, standby). What
-    # exactly they count is not confirmed on a real spa yet, so they are off
-    # by default and have no unit.
+    # Minutes left before the automatic switch-off of what the user turned on
+    # (confirmed on a real spa: the value counts down once a minute).
     SpaSensorDescription(
         key="UdPumpTime",
-        translation_key="pump_request_timer",
-        icon="mdi:timer-outline",
+        translation_key="pump_time_left",
+        device_class=SensorDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.MINUTES,
         entity_category=EntityCategory.DIAGNOSTIC,
-        entity_registry_enabled_default=False,
     ),
     SpaSensorDescription(
         key="UdLightTime",
-        translation_key="light_request_timer",
-        icon="mdi:timer-outline",
+        translation_key="light_time_left",
+        device_class=SensorDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.MINUTES,
         entity_category=EntityCategory.DIAGNOSTIC,
-        entity_registry_enabled_default=False,
     ),
     SpaSensorDescription(
         key="UdQuietTime",
-        translation_key="standby_request_timer",
-        icon="mdi:timer-outline",
+        translation_key="standby_time_left",
+        device_class=SensorDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.MINUTES,
         entity_category=EntityCategory.DIAGNOSTIC,
         entity_registry_enabled_default=False,
     ),

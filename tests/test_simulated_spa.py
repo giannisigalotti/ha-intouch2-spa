@@ -122,14 +122,15 @@ async def test_entities_of_an_inyj(
             "sensor/Economy program type": "Standard",
             "sensor/Economy program available": "STANDARD",
         }
-        # Automatic switch-off times: read only; request timers are off by default.
+        # Automatic switch-off times and minutes left: read only.
         assert hass.states.get(
             names["sensor/Pump automatic switch-off"]
         ).state.isdigit()
         assert hass.states.get(
             names["sensor/Light automatic switch-off"]
         ).state.isdigit()
-        assert "sensor/Pump request timer" not in names
+        assert hass.states.get(names["sensor/Pump time left"]).state.isdigit()
+        assert "sensor/Standby time left" not in names  # off by default
         # Second board errors exist but are disabled: no state.
         assert not any("Slave" in name for name in names)
     finally:

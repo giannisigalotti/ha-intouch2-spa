@@ -168,14 +168,14 @@
       "light_timeout": {
         "name": "Light automatic switch-off"
       },
-      "pump_request_timer": {
-        "name": "Pump request timer"
+      "pump_time_left": {
+        "name": "Pump time left"
       },
-      "light_request_timer": {
-        "name": "Light request timer"
+      "light_time_left": {
+        "name": "Light time left"
       },
-      "standby_request_timer": {
-        "name": "Standby request timer"
+      "standby_time_left": {
+        "name": "Standby time left"
       }
     },
     "light": {
