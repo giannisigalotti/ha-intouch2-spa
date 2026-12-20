@@ -2,7 +2,7 @@
 
 ## 0.1.2
 
-- Card: 32 Wellis models to choose from (sizes and seat counts from the
+- Card: Wellis models to choose from (sizes and seat counts from the
   manufacturer's pages; seat order approximate), and a guide with pictures in
   `docs/card.md` / `docs/card.it.md`.
 - Card: Houston, Milano, Oslo and Rental Escape added (36 Wellis models).
