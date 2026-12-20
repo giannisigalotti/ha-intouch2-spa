@@ -6,7 +6,7 @@ import { findEntities, nextPumpCall, pumpLevel, shortName, spaDevices } from "./
 import { texts } from "./i18n.js";
 import "./editor.js";
 
-const VERSION = "0.1.3";
+const VERSION = "0.1.4";
 const DEFAULT_COLOR = "#2E9BFF";
 // Colours offered for the lights in the drawing (the real light is not changed).
 const PALETTE = ["#2E9BFF", "#27d3e6", "#33d17a", "#f5e03a", "#ff9a2e", "#ff3b3b", "#e63fd0", "#9b5cff", "#ffffff"];

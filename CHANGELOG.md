@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4
+
+- README: pictures of the card (full and compact panel, models seen from above,
+  a room) and an animation of the 3D drawing with bubbles and light colours.
+
 ## 0.1.3
 
 - README: installation by One-click button (My Home Assistant), HACS custom
