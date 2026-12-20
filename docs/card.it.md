@@ -73,6 +73,7 @@ ricavata dalla scheda, perché la scheda non dice in che vasca si trova.
 | Mandala Life | `mandala_life` | 2.16 × 2.16 | 0 | 7 |
 | Manhattan Life | `manhattan_life` | 2.01 × 1.53 | 1 | 2 |
 | Marbella | `marbella` | 1.91 × 1.8 | 0 | 4 |
+| Mars | `mars` | 2.13 × 1.6 | 2 | 1 |
 | Milano | `milano` | 2.16 × 1.91 | 1 | 4 |
 | Mont Blanc | `mont_blanc` | 2.31 × 2.31 | 0 | 7 |
 | Monte Rosa | `monte_rosa` | 2.31 × 2.31 | 1 | 5 |
@@ -88,7 +89,6 @@ ricavata dalla scheda, perché la scheda non dice in che vasca si trova.
 | Valencia | `valencia` | 2.18 × 2.18 | 0 | 7 |
 | Venus | `venus` | 2.15 × 2.15 | 1 | 5 |
 | Vienna Life | `vienna_life` | 2.31 × 2.31 | 0 | 7 |
-| Wellis Mars | `mars` | 2.13 × 1.6 | 2 | 1 |
 
 **Quanto è fedele?** Per 17 modelli (Mars, Everest, Kilimanjaro, Elbrus, Atlas,
 Mandala, Teide, Prague, Malaga, Lima, Manhattan, Vienna, Lugano, Mont Blanc,

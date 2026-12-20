@@ -26,7 +26,7 @@ const TEXT = {
     backdrops: { evening: "Garden in the evening", room: "Indoor room" },
     model: "Model", cladding: "Cladding colour", light_color: "Colour of the spa lights in the drawing (used when the light in Home Assistant has no colour)", compact_view: "Show the 3D drawing in the compact panel",
     device: "Spa", title: "Title (optional)", show_filtration: "Show filtration", show_reminders: "Show reminders",
-    models: { mars: "Wellis Mars", kilimanjaro: "Kilimanjaro Life", olympus: "Olympus Life", venus: "Venus", round: "Round" },
+    models: { mars: "Mars", kilimanjaro: "Kilimanjaro Life", olympus: "Olympus Life", venus: "Venus", round: "Round" },
     claddings: { anthracite: "Anthracite", brown: "Brown", ash_grey: "Ash grey", teak: "Teak", black: "Black", ice_white: "Ice white" },
   },
   it: {
@@ -54,7 +54,7 @@ const TEXT = {
     backdrops: { evening: "Giardino di sera", room: "Stanza interna" },
     model: "Modello", cladding: "Colore della fiancata", light_color: "Colore delle luci della spa nel disegno (usato se la luce in Home Assistant non ha colori)", compact_view: "Disegno 3D anche nel pannello compatto",
     device: "Spa", title: "Titolo (facoltativo)", show_filtration: "Mostra la filtrazione", show_reminders: "Mostra i promemoria",
-    models: { mars: "Wellis Mars", kilimanjaro: "Kilimanjaro Life", olympus: "Olympus Life", venus: "Venus", round: "Rotonda" },
+    models: { mars: "Mars", kilimanjaro: "Kilimanjaro Life", olympus: "Olympus Life", venus: "Venus", round: "Rotonda" },
     claddings: { anthracite: "Antracite", brown: "Marrone", ash_grey: "Grigio cenere", teak: "Teak", black: "Nero", ice_white: "Bianco ghiaccio" },
   },
 };

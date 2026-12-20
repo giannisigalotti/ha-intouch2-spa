@@ -48,7 +48,7 @@ export const AUTO_MODELS = {
 
 // Models with a hand-made seat layout (in spa-scene.js).
 export const HAND_MODELS = {
-  mars: "Wellis Mars",
+  mars: "Mars",
   kilimanjaro: "Kilimanjaro Life",
   olympus: "Olympus Life",
   venus: "Venus",

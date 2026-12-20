@@ -5,6 +5,8 @@
 - Card: Mars now follows the top view of its product page (loungers head to
   head on the short wall, one seat at the other end) and has its 37 jets drawn
   one by one, with the bubbles rising from them.
+- Card: the Mars is now just "Mars", like the other models (no brand in any
+  model name).
 - Card: a colour picker on the drawing (round button under the rotate one) to
   choose the colour of the lights in the 3D drawing; the choice is kept per
   device. It changes only the drawing, never the real light, and it is hidden
