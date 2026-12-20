@@ -13,6 +13,11 @@ quello che la scheda collegata ha davvero.
 
 ![La card: pannello intero, pannello compatto e un altro modello su una pedana di legno](docs/img/hero.png)
 
+Il disegno 3D è animato: lo giri con un dito, le bolle salgono con la velocità
+della pompa e puoi scegliere il colore delle luci.
+
+![La spa 3D che gira, con le bolle e i colori delle luci che cambiano](docs/img/animation.gif)
+
 ## Requisiti
 
 - Una spa (minipiscina, idromassaggio) con un sistema di controllo **Gecko

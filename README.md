@@ -13,6 +13,11 @@ what the connected board has.
 
 ![The card: full panel, compact panel, and another model on a wooden deck](docs/img/hero.png)
 
+The 3D drawing is alive: turn it with a finger, watch the bubbles rise with the
+pump speed, and pick the colour of the lights.
+
+![The 3D spa turning, with bubbles and changing light colours](docs/img/animation.gif)
+
 ## Requirements
 
 - A spa (hot tub) with a **Gecko Alliance** control system and the
