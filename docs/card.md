@@ -89,8 +89,8 @@ guessed from the board, because the board does not say which tub it is in.
 Mandala, Teide, Prague, Malaga, Lima, Manhattan, Vienna, Lugano, Mont Blanc,
 Monte Rosa, Houston, Hercules) the position of every seat was read from the
 top view in the manufacturer's catalogue or product page, and the jets (and the bubbles that
-rise from them) are drawn in front of each seat. Jets are grouped per seat, not
-placed one by one. Sizes, number of loungers and number of upright seats of every model
+rise from them) are drawn in front of each seat. The Mars has its 37 jets placed one by one; for the other models the jets are
+grouped per seat. Sizes, number of loungers and number of upright seats of every model
 come from the product pages of the manufacturer, read in December 2026
 (versions that differ only in finish, such as Premium, Deluxe or Essential,
 share one entry). For the other models the **order of the seats** is not taken from any plan: the

@@ -2,7 +2,7 @@
 // light colour, bubbles by pump speed and steam while heating.
 // Units: metres. Origin: centre of the floor under the spa; y up.
 // three is pinned to r147: the lights are tuned for its legacy lighting.
-import { LAYOUTS } from "./models-layout.js";
+import { JETS, LAYOUTS } from "./models-layout.js";
 import { AUTO_MODELS } from "./models-data.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -466,7 +466,7 @@ export function createSpaScene(host, options = {}) {
     const floor = add(new THREE.Mesh(floorGeo, mShell)); floor.position.y = FLOOR; floor.receiveShadow = true;
 
     // seats: local frame with the back towards -z
-    const jets = [];
+    const jets = [], own = !!JETS[key];
     const jet = (g, x, y, z, rx, big) => { const j = new THREE.Mesh(new THREE.CylinderGeometry(big ? 0.02 : 0.018, big ? 0.02 : 0.018, 0.01, 16), mSteel); j.position.set(x, y, z); j.rotation.x = rx; g.add(j); const v = new THREE.Vector3(x, 0, z).applyEuler(g.rotation).add(g.position); jets.push(new THREE.Vector3(v.x, 0, v.z)); };
     for (const [type, x, z, ry] of spec.seats) {
       const g = new THREE.Group(); g.position.set(x, FLOOR, z); g.rotation.y = ry; add(g);
@@ -475,12 +475,26 @@ export function createSpaScene(host, options = {}) {
         const legs = roundedBox(0.5, 0.2, 0.5, 0.08, mShell); legs.position.set(0, 0.1, 0.45); g.add(legs);
         const back = roundedBox(0.5, 0.5, 0.18, 0.08, mShell); back.position.set(0, 0.36, -0.55); back.rotation.x = -0.5; g.add(back);
         const pillow = roundedBox(0.3, 0.07, 0.16, 0.035, mPillow); pillow.position.set(0, 0.6, -0.58); pillow.rotation.x = -0.5; g.add(pillow);
-        for (let i = 0; i < 8; i++) { const zz = -0.35 + Math.floor(i / 2) * 0.22; jet(g, i % 2 ? 0.1 : -0.1, 0.29 + -zz * 0.144, zz, 0.16); }
+        if (!own) for (let i = 0; i < 8; i++) { const zz = -0.35 + Math.floor(i / 2) * 0.22; jet(g, i % 2 ? 0.1 : -0.1, 0.29 + -zz * 0.144, zz, 0.16); }
       } else {
         const seat = roundedBox(0.52, 0.32, 0.46, 0.08, mShell); seat.position.set(0, 0.16, 0.02); g.add(seat);
         const back = roundedBox(0.52, 0.46, 0.12, 0.06, mShell); back.position.set(0, 0.42, -0.22); back.rotation.x = -0.18; g.add(back);
         const pillow = roundedBox(0.28, 0.07, 0.11, 0.035, mPillow); pillow.position.set(0, DEPTH + 0.03, -0.25); g.add(pillow);
-        for (let i = 0; i < 4; i++) jet(g, (i % 2 ? 0.1 : -0.1), 0.36 + Math.floor(i / 2) * 0.12, -0.155, P / 2 - 0.18, true);
+        if (!own) for (let i = 0; i < 4; i++) jet(g, (i % 2 ? 0.1 : -0.1), 0.36 + Math.floor(i / 2) * 0.12, -0.155, P / 2 - 0.18, true);
+      }
+    }
+    // Jets one by one, where the model has its own list (JETS): on the seat
+    // surface where they fall inside a seat, on the floor otherwise.
+    if (own) {
+      const inSeat = (px, pz) => spec.seats.some(([type, x, z, ry]) => {
+        const dx = px - x, dz = pz - z, lx = dx * Math.cos(ry) - dz * Math.sin(ry), lz = dx * Math.sin(ry) + dz * Math.cos(ry);
+        return Math.abs(lx) < 0.27 && (type === "lounger" ? lz > -0.62 && lz < 0.6 : lz > -0.25 && lz < 0.25);
+      });
+      for (const [u, v] of JETS[key]) {
+        const x = (u * W) / 2, z = (v * D) / 2;
+        const j = add(new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.01, 16), mSteel));
+        j.position.set(x, FLOOR + (inSeat(x, z) ? 0.3 : 0.05), z);
+        jets.push(new THREE.Vector3(x, 0, z));
       }
     }
     // Step (pedana) with a ribbed non-slip top: at the front between two
