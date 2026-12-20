@@ -2,7 +2,7 @@
 // light colour, bubbles by pump speed and steam while heating.
 // Units: metres. Origin: centre of the floor under the spa; y up.
 // three is pinned to r147: the lights are tuned for its legacy lighting.
-import { JETS, LAYOUTS } from "./models-layout.js";
+import { JET_TOTALS, JETS, LAYOUTS } from "./models-layout.js";
 import { AUTO_MODELS } from "./models-data.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -468,6 +468,9 @@ export function createSpaScene(host, options = {}) {
     // seats: local frame with the back towards -z
     const jets = [], own = !!JETS[key];
     const jet = (g, x, y, z, rx, big) => { const j = new THREE.Mesh(new THREE.CylinderGeometry(big ? 0.02 : 0.018, big ? 0.02 : 0.018, 0.01, 16), mSteel); j.position.set(x, y, z); j.rotation.x = rx; g.add(j); const v = new THREE.Vector3(x, 0, z).applyEuler(g.rotation).add(g.position); jets.push(new THREE.Vector3(v.x, 0, v.z)); };
+    // Jets per seat: the printed total shared out (a lounger counts double).
+    const unit = JET_TOTALS[key] ? JET_TOTALS[key] / Math.max(1, spec.seats.reduce((n, [type]) => n + (type === "lounger" ? 2 : 1), 0)) : 4;
+    const nUp = Math.max(2, Math.min(12, Math.round(unit))), nLo = Math.max(4, Math.min(20, Math.round(2 * unit)));
     for (const [type, x, z, ry] of spec.seats) {
       const g = new THREE.Group(); g.position.set(x, FLOOR, z); g.rotation.y = ry; add(g);
       if (type === "lounger") {
@@ -475,12 +478,12 @@ export function createSpaScene(host, options = {}) {
         const legs = roundedBox(0.5, 0.2, 0.5, 0.08, mShell); legs.position.set(0, 0.1, 0.45); g.add(legs);
         const back = roundedBox(0.5, 0.5, 0.18, 0.08, mShell); back.position.set(0, 0.36, -0.55); back.rotation.x = -0.5; g.add(back);
         const pillow = roundedBox(0.3, 0.07, 0.16, 0.035, mPillow); pillow.position.set(0, 0.6, -0.58); pillow.rotation.x = -0.5; g.add(pillow);
-        if (!own) for (let i = 0; i < 8; i++) { const zz = -0.35 + Math.floor(i / 2) * 0.22; jet(g, i % 2 ? 0.1 : -0.1, 0.29 + -zz * 0.144, zz, 0.16); }
+        if (!own) { const cols = nLo > 12 ? 3 : 2, xs = cols === 3 ? [-0.15, 0, 0.15] : [-0.1, 0.1], step = Math.min(0.22, 0.95 / Math.ceil(nLo / cols)); for (let i = 0; i < nLo; i++) { const zz = -0.35 + Math.floor(i / cols) * step; jet(g, xs[i % cols], 0.29 + -zz * 0.144, zz, 0.16); } }
       } else {
         const seat = roundedBox(0.52, 0.32, 0.46, 0.08, mShell); seat.position.set(0, 0.16, 0.02); g.add(seat);
         const back = roundedBox(0.52, 0.46, 0.12, 0.06, mShell); back.position.set(0, 0.42, -0.22); back.rotation.x = -0.18; g.add(back);
         const pillow = roundedBox(0.28, 0.07, 0.11, 0.035, mPillow); pillow.position.set(0, DEPTH + 0.03, -0.25); g.add(pillow);
-        if (!own) for (let i = 0; i < 4; i++) jet(g, (i % 2 ? 0.1 : -0.1), 0.36 + Math.floor(i / 2) * 0.12, -0.155, P / 2 - 0.18, true);
+        if (!own) { const cols = nUp > 8 ? 3 : 2, xs = cols === 3 ? [-0.15, 0, 0.15] : [-0.1, 0.1]; for (let i = 0; i < nUp; i++) jet(g, xs[i % cols], 0.34 + Math.floor(i / cols) * Math.min(0.12, 0.3 / Math.ceil(nUp / cols)), -0.155, P / 2 - 0.18, true); }
       }
     }
     // Jets one by one, where the model has its own list (JETS): on the seat

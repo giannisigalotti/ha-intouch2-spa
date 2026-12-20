@@ -91,7 +91,8 @@ Mandala, Teide, Prague, Malaga, Lima, Manhattan, Vienna, Lugano, Mont Blanc,
 Monte Rosa, Houston, Hercules) la posizione di ogni posto è letta dalla vista
 dall'alto del catalogo o della scheda prodotto del costruttore, e i getti (con le bolle che ne escono)
 sono disegnati davanti a ogni seduta. La Mars ha i suoi 37 getti messi uno a uno; per gli altri modelli i getti
-sono raggruppati per seduta. Misure, numero di lettini e di sedute vengono dalle
+sono raggruppati per seduta e, dove il costruttore indica il numero di getti,
+il disegno ne ha altrettanti. Misure, numero di lettini e di sedute vengono dalle
 schede prodotto del costruttore, lette a dicembre 2026 (le versioni che
 differiscono solo per la finitura, come Premium, Deluxe o Essential, hanno
 una sola voce). Per gli altri modelli l'**ordine dei posti** non è preso da nessuna pianta: i lettini

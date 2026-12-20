@@ -5,6 +5,8 @@
 - Card: Mars now follows the top view of its product page (loungers head to
   head on the short wall, one seat at the other end) and has its 37 jets drawn
   one by one, with the bubbles rising from them.
+- Card: where the manufacturer prints the number of jets (22 models), the
+  drawing has that many, shared among the seats.
 - Card: for 16 Wellis models (Everest, Kilimanjaro, Elbrus, Atlas, Mandala,
   Teide, Prague, Malaga, Lima, Manhattan, Vienna, Lugano, Mont Blanc, Monte
   Rosa, Houston, Hercules) the seats, and so the jets and bubbles, follow the

@@ -39,3 +39,12 @@ export const JETS = {
   // Mars P&P: 37 jets, as on its product page.
   mars: [[0.59,0.53],[0.4,0.54],[0.57,0.31],[0.37,0.31],[0.57,0.18],[0.35,0.18],[0.54,-0.07],[0.34,-0.06],[-0.37,0.62],[-0.57,0.61],[-0.34,0.48],[-0.56,0.47],[-0.34,0.26],[-0.56,0.25],[-0.34,0.14],[-0.56,0.13],[-0.32,-0.02],[-0.53,-0.02],[0.14,0.8],[-0.1,0.8],[0.12,0.76],[-0.09,0.76],[0.49,-0.5],[0.29,-0.5],[0.52,-0.6],[0.28,-0.59],[0.55,-0.69],[0.24,-0.67],[-0.29,-0.42],[-0.47,-0.43],[-0.28,-0.52],[-0.49,-0.53],[-0.21,-0.59],[-0.56,-0.61],[-0.39,-0.65],[-0.22,-0.67],[-0.57,-0.68]],
 };
+
+// Total number of jets printed by the manufacturer (product pages and
+// catalogue). Where known, the seats share this total instead of a fixed few.
+export const JET_TOTALS = {
+  mars: 37, everest_life: 68, kilimanjaro: 59, elbrus_life: 61, atlas_life: 43, mandala_life: 46, teide_life: 32,
+  prague_life: 50, malaga_life: 40, lima_life: 40, manhattan_life: 30, vienna_life: 62, lugano_life: 52,
+  monte_rosa: 64, mont_blanc: 78, houston: 66, hercules: 45, milano: 36, oslo: 30, rental_escape: 44,
+  olympus: 88, marbella: 30,
+};
