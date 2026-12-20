@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Card: 32 Wellis models to choose from (sizes and seat counts from the
+  manufacturer's pages; seat order approximate), and a guide with pictures in
+  `docs/card.md` / `docs/card.it.md`.
+- Card: standby, economy, lock, backlight and reminders are found by the
+  integration's translation keys, not by English words in their names, so
+  translated or renamed entities are still found.
 - Error names: only plain translations of the register name are kept. The
   "Water too hot" and "Regulation probe error" labels were guesses and are
   gone (`OverTemp` and `RhRegProbeErr` show their register name); the

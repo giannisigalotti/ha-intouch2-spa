@@ -1,7 +1,7 @@
 // Lovelace card for the in.touch2 Spa integration: a 3D spa that shows the
 // real light, pump and heating, with a control panel underneath. Sections
 // and command tiles can be switched off and put in any order.
-import { CONTROLS, MODEL_KEYS, SECTIONS } from "./catalog.js";
+import { CONTROLS, MODEL_KEYS, MODEL_NAMES, SECTIONS } from "./catalog.js";
 import { findEntities, nextPumpCall, pumpLevel, shortName, spaDevices } from "./entities.js";
 import { texts } from "./i18n.js";
 import "./editor.js";
@@ -257,7 +257,7 @@ class InTouch2SpaCard extends HTMLElement {
     this._scene?.setCladding(cfg.cladding);
     this._scene?.setSurroundings({ floor: cfg.floor || "stone", backdrop: cfg.backdrop || "evening" });
     this._scene?.setState({ light: light?.state === "on", color, pump: Math.max(0, ...e.pumps.map((id) => pumpLevel(st(id)))), heat: heating });
-    $("tag").textContent = t.models[cfg.model] || "";
+    $("tag").textContent = t.models[cfg.model] || MODEL_NAMES[cfg.model] || "";
     $("spin").title = t.rotate;
 
     // temperature

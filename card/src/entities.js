@@ -3,6 +3,9 @@
 
 export const PLATFORM = "intouch2_spa";
 
+// Translation keys of the maintenance reminder sensors.
+const REMINDER_KEYS = ["rinse_filter_due", "clean_filter_due", "change_water_due", "check_spa_due"];
+
 /** Devices of the integration, as [device_id, name]. */
 export function spaDevices(hass) {
   const ids = new Set(
@@ -37,15 +40,17 @@ export function findEntities(hass, deviceId, overrides = {}) {
     heater: of("water_heater").find((s) => !has(s, "steam"))?.entity_id,
     light: of("light")[0]?.entity_id,
     pumps: of("fan").map((s) => s.entity_id),
-    standby: switches.find((s) => has(s, "standby"))?.entity_id,
-    eco: switches.find((s) => has(s, "econom"))?.entity_id,
-    lock: selects.find((s) => has(s, "lock"))?.entity_id,
-    backlight: selects.find((s) => has(s, "backlight"))?.entity_id,
+    // By translation key first (names are translated, so ids and names may be
+    // in any language); the English words are the fallback for old entries.
+    standby: byKey("standby") || switches.find((s) => has(s, "standby"))?.entity_id,
+    eco: byKey("economy_mode") || switches.find((s) => has(s, "econom"))?.entity_id,
+    lock: byKey("lock_mode") || selects.find((s) => has(s, "lock"))?.entity_id,
+    backlight: byKey("keypad_backlight") || selects.find((s) => has(s, "backlight"))?.entity_id,
     errors: of("binary_sensor")
       .filter((s) => s.attributes.device_class === "problem")
       .map((s) => s.entity_id),
     reminders: of("sensor")
-      .filter((s) => s.attributes.device_class === "timestamp" && s.entity_id.endsWith("_due"))
+      .filter((s) => s.attributes.device_class === "timestamp" && (REMINDER_KEYS.includes(reg[s.entity_id]?.translation_key) || s.entity_id.endsWith("_due")))
       .map((s) => s.entity_id),
     filtration_cycles: byKey("filtration_cycles"),
     filtration_start: byKey("filtration_start"),

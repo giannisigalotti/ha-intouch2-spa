@@ -1,7 +1,16 @@
 // What the user can choose for the drawing. Kept apart from the 3D code, so
 // the card and its editor load without three.js.
 
-export const MODEL_KEYS = ["mars", "kilimanjaro", "olympus", "venus", "round"];
+import { AUTO_MODELS, HAND_MODELS } from "./models-data.js";
+
+// Names of the models, and their keys in the order of the editor: Mars (the
+// default) first, then the others by name, the generic round tub last.
+export const MODEL_NAMES = { ...HAND_MODELS, ...Object.fromEntries(Object.entries(AUTO_MODELS).map(([k, v]) => [k, v[0]])) };
+export const MODEL_KEYS = [
+  "mars",
+  ...Object.keys(MODEL_NAMES).filter((k) => k !== "mars").sort((a, b) => MODEL_NAMES[a].localeCompare(MODEL_NAMES[b])),
+  "round",
+];
 
 export const CLADDING = {
   anthracite: "#55575a",

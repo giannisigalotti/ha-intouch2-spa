@@ -102,7 +102,8 @@ frontend: non c'è altro da installare. Si trova tra le card come
   luce mostra lo stato e il colore veri, l'acqua ribolle con la velocità della
   pompa, sale il vapore quando riscalda.
 - Il **modello** si sceglie nelle impostazioni della card, non si ricava mai
-  dalla scheda: Wellis Mars, Kilimanjaro Life, Olympus Life, Venus, rotonda.
+  dalla scheda: 32 modelli Wellis più una vasca rotonda generica (misure e posti
+  dalle pagine del costruttore, ordine dei posti approssimato).
   Anche il **colore della fiancata**, il **pavimento** (pietra, pedana in
   legno, piastrelle chiare, prato, cemento) e l'**ambiente** (giardino di
   sera, stanza interna).
@@ -117,7 +118,8 @@ frontend: non c'è altro da installare. Si trova tra le card come
   scarica solo quando il disegno è visibile; il disegno rallenta quando nulla
   si muove e si ferma fuori dallo schermo.
 
-Esempio YAML e tutte le opzioni: vedi il [README in inglese](README.md#dashboard-card).
+La guida completa, con le immagini e tutte le opzioni, è in
+[docs/card.it.md](docs/card.it.md).
 
 Se dopo un aggiornamento la card non si trova, ricarica la pagina (nell'app:
 Impostazioni → App companion → Debug → Reset frontend cache).

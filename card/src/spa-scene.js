@@ -2,6 +2,7 @@
 // light colour, bubbles by pump speed and steam while heating.
 // Units: metres. Origin: centre of the floor under the spa; y up.
 // three is pinned to r147: the lights are tuned for its legacy lighting.
+import { AUTO_MODELS } from "./models-data.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -18,16 +19,56 @@ const claddingColor = (c) => CLADDING[c] || (/^#[0-9a-f]{6}$/i.test(c || "") ? c
 export const MODELS = {
   mars: { name: "Wellis Mars", note: "2 sedute reclinabili, come la tua", W: 2.13, D: 1.6, openR: 0.2, step: "front", noBackWave: true,
     seats: [["lounger", -0.34, 0, 0], ["lounger", 0.34, 0, 0]], skimmer: [-0.34, "front"] },
-  kilimanjaro: { name: "Kilimanjaro Life", note: "1 lettino + 5 sedute · misure indicative", W: 2.3, D: 2.3, openR: 0.3, step: [0, 0, 0.42, 0.42],
+  kilimanjaro: { name: "Kilimanjaro Life", note: "1 lettino + 5 sedute", W: 2.36, D: 2.36, openR: 0.3, step: [0, 0, 0.42, 0.42],
     seats: [["lounger", -0.72, -0.35, 0], ["seat", 0.0, -0.73, 0], ["seat", 0.62, -0.73, 0], ["seat", 0.73, 0.08, -P / 2], ["seat", 0.62, 0.73, P], ["seat", 0.0, 0.73, P]], skimmer: [-0.7, "front"] },
-  olympus: { name: "Olympus Life", note: "2 lettini + 7 sedute · misure indicative", W: 3.56, D: 2.31, openR: 0.32, step: [0.35, 0, 0.5, 0.42],
+  olympus: { name: "Olympus Life", note: "2 lettini + 7 sedute", W: 3.56, D: 2.31, openR: 0.32, step: [0.35, 0, 0.5, 0.42],
     seats: [["lounger", -1.3, -0.35, 0], ["lounger", -0.72, -0.35, 0], ["seat", 0.4, -0.73, 0], ["seat", 1.36, -0.22, -P / 2],
       ["seat", 1.1, 0.73, P], ["seat", 0.5, 0.73, P], ["seat", -0.1, 0.73, P], ["seat", -0.7, 0.73, P], ["seat", -1.3, 0.73, P]], skimmer: [0.95, "back"] },
-  venus: { name: "Venus", note: "6 posti · disposizione indicativa", W: 2.2, D: 2.2, openR: 0.3, step: [0, 0, 0.42, 0.42],
+  venus: { name: "Venus", note: "1 lettino + 5 sedute · disposizione indicativa", W: 2.15, D: 2.15, openR: 0.3, step: [0, 0, 0.42, 0.42],
     seats: [["lounger", 0.68, -0.33, 0], ["seat", 0.0, -0.68, 0], ["seat", -0.6, -0.68, 0], ["seat", -0.68, 0.08, P / 2], ["seat", -0.6, 0.68, P], ["seat", 0.0, 0.68, P]], skimmer: [0.68, "front"] },
   round: { name: "Rotonda", note: "modello generico · 6 sedute", W: 2.1, D: 2.1, round: true, step: [0, 0, 0.4, 0.4],
     seats: [0, 1, 2, 3, 4, 5].map((i) => { const a = (i / 6) * 2 * P + P / 6, r = 0.7; return ["seat", Math.cos(a) * r, Math.sin(a) * r, Math.atan2(-Math.cos(a), -Math.sin(a))]; }), skimmer: [0, "front"] },
 };
+
+// The other Wellis tubs: seats spread around the walls from their size and
+// number of loungers and upright seats (models-data.js). The order of the
+// seats is an approximation, not read from any drawing.
+function autoSpec([name, W, D, loungers, uprights]) {
+  const RIMW = 0.12, ox = (W - 2 * RIMW) / 2, oz = (D - 2 * RIMW) / 2, hx = ox - 0.3, hz = oz - 0.3;
+  const seats = [];
+  let xEnd = -ox;
+  for (let i = 0; i < loungers; i++) { const x = -ox + 0.3 + i * 0.58; seats.push(["lounger", x, -oz + 0.67, 0]); xEnd = x + 0.29; }
+  // Path along the walls, clockwise from the back: back, right, front, left.
+  const start = loungers ? Math.min(xEnd + 0.32, hx) : -hx;
+  const endZ = loungers ? Math.min(Math.max(-oz + 1.45, -hz), hz) : -hz;
+  const segs = [
+    { a: [start, -hz], b: [hx, -hz], rot: 0 },
+    { a: [hx, -hz], b: [hx, hz], rot: -P / 2 },
+    { a: [hx, hz], b: [-hx, hz], rot: P },
+    { a: [-hx, hz], b: [-hx, endZ], rot: P / 2 },
+  ].filter((g) => Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]) > 0.01);
+  const len = (g) => Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]);
+  const total = segs.reduce((n, g) => n + len(g), 0);
+  for (let i = 0; i < uprights; i++) {
+    let d = ((i + 0.5) * total) / uprights;
+    for (const g of segs) {
+      if (d <= len(g) + 1e-6) { const t = d / len(g); seats.push(["seat", g.a[0] + (g.b[0] - g.a[0]) * t, g.a[1] + (g.b[1] - g.a[1]) * t, g.rot]); break; }
+      d -= len(g);
+    }
+  }
+  // Skimmer on a wall, away from the seats.
+  let skimmer = [0, "front"];
+  search: for (const side of ["front", "back"]) {
+    for (const x of [0, -0.5, 0.5, -0.9, 0.9, -0.25, 0.25]) {
+      if (Math.abs(x) > ox - 0.25) continue;
+      const near = seats.some(([, sx, sz]) => (side === "front" ? sz > 0.3 : sz < -0.3) && Math.abs(sx - x) < 0.4);
+      if (!near) { skimmer = [x, side]; break search; }
+    }
+  }
+  return { name, note: `${loungers ? loungers + (loungers > 1 ? " lettini + " : " lettino + ") : ""}${uprights} sedute · disposizione indicativa`, W, D, openR: 0.3,
+    step: Math.min(2 * ox, 2 * oz) >= 1.45 ? [0, 0, 0.42, 0.42] : undefined, seats, skimmer };
+}
+for (const [key, row] of Object.entries(AUTO_MODELS)) MODELS[key] = autoSpec(row);
 
 
 /**

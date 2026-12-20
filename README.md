@@ -94,7 +94,8 @@ the frontend: there is nothing else to install. It is in the card picker as
   spa light shows its real state and colour, the water bubbles with the pump
   speed, steam rises while heating.
 - The **model** is chosen in the card settings, never guessed from the board:
-  Wellis Mars, Kilimanjaro Life, Olympus Life, Venus, round. Also the
+  32 Wellis models plus a generic round tub (sizes and seat counts from the
+  manufacturer's pages, seat order approximate). Also the
   **cladding colour**, the **floor** (stone, wooden deck, light tiles, lawn,
   concrete) and the **surroundings** (garden in the evening, indoor room).
 - **Control panel:** temperature with − / +, heating, errors, WaterCare,
@@ -108,11 +109,14 @@ the frontend: there is nothing else to install. It is in the card picker as
   downloaded only when the drawing is shown; the drawing slows down when
   nothing moves and stops when it is off screen.
 
+The full guide, with pictures and every option, is in
+[docs/card.md](docs/card.md).
+
 ```yaml
 type: custom:intouch2-spa-card
 device: <device id of the spa>   # optional with a single spa
 title: Spa                       # optional
-model: mars                      # mars, kilimanjaro, olympus, venus, round
+model: mars                      # see docs/card.md for the list of models
 cladding: anthracite             # anthracite, brown, ash_grey, teak, black, ice_white or #rrggbb
 floor: stone                     # stone, deck, tiles, grass, concrete
 backdrop: evening                # evening or room

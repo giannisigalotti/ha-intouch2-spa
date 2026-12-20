@@ -1,6 +1,6 @@
 // Visual editor of the card: spa, drawing, panel mode, and which sections
 // and command tiles are shown, in which order.
-import { BACKDROPS, CLADDING, CONTROLS, FLOORS, MODEL_KEYS, SECTIONS } from "./catalog.js";
+import { BACKDROPS, CLADDING, CONTROLS, FLOORS, MODEL_KEYS, MODEL_NAMES, SECTIONS } from "./catalog.js";
 import { PLATFORM } from "./entities.js";
 import { texts } from "./i18n.js";
 
@@ -36,7 +36,7 @@ class InTouch2SpaCardEditor extends HTMLElement {
     return [
       { name: "device", selector: { device: { integration: PLATFORM } } },
       { name: "title", selector: { text: {} } },
-      { name: "model", selector: { select: { mode: "dropdown", options: MODEL_KEYS.map((k) => ({ value: k, label: t.models[k] || k })) } } },
+      { name: "model", selector: { select: { mode: "dropdown", options: MODEL_KEYS.map((k) => ({ value: k, label: t.models[k] || MODEL_NAMES[k] || k })) } } },
       { name: "cladding", selector: { select: { mode: "dropdown", options: Object.keys(CLADDING).map((k) => ({ value: k, label: t.claddings[k] || k })) } } },
       { name: "floor", selector: { select: { mode: "dropdown", options: FLOORS.map((k) => ({ value: k, label: t.floors[k] || k })) } } },
       { name: "backdrop", selector: { select: { mode: "dropdown", options: BACKDROPS.map((k) => ({ value: k, label: t.backdrops[k] || k })) } } },
