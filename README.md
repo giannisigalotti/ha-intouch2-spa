@@ -11,6 +11,19 @@ and it can take over that integration's entities (see below).
 It works with every spa pack geckolib supports: entities are created only for
 what the connected board has.
 
+## Requirements
+
+- A spa (hot tub) with a **Gecko Alliance** control system and the
+  **in.touch2** module, the Wi-Fi/RF module used by the Gecko *in.touch2*
+  app. Many brands use Gecko packs (for example Wellis).
+- The in.touch2 module reachable on the same local network as Home Assistant.
+- Home Assistant 2026.10 or later.
+
+The integration uses **[geckolib](https://github.com/gazoodle/geckolib)**, the
+Python library by gazoodle that speaks the in.touch2 protocol; Home Assistant
+installs it automatically (version pinned in `manifest.json`). It is not for
+in.touch 3 or other cloud-only Gecko modules, which geckolib does not support.
+
 ## What you get
 
 - **Everything the gecko integration offers:** pumps and blowers, lights,

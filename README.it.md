@@ -11,6 +11,20 @@ originale, e può prenderne le entità (vedi sotto).
 Funziona con tutte le schede che geckolib supporta: crea le entità solo per
 quello che la scheda collegata ha davvero.
 
+## Requisiti
+
+- Una spa (minipiscina, idromassaggio) con un sistema di controllo **Gecko
+  Alliance** e il modulo **in.touch2**, il modulo Wi-Fi/radio usato dall'app
+  Gecko *in.touch2*. Molti marchi usano schede Gecko (per esempio Wellis).
+- Il modulo in.touch2 raggiungibile sulla stessa rete locale di Home Assistant.
+- Home Assistant 2026.10 o successivo.
+
+L'integrazione usa **[geckolib](https://github.com/gazoodle/geckolib)**, la
+libreria Python di gazoodle che parla il protocollo di in.touch2; Home
+Assistant la installa da sola (versione fissata in `manifest.json`). Non
+funziona con in.touch 3 o altri moduli Gecko solo cloud, che geckolib non
+supporta.
+
 ## Cosa offre
 
 - **Tutto quello che offre l'integrazione gecko:** pompe e blower, luci,
