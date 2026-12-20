@@ -11,6 +11,8 @@ and it can take over that integration's entities (see below).
 It works with every spa pack geckolib supports: entities are created only for
 what the connected board has.
 
+![The card: full panel, compact panel, and another model on a wooden deck](docs/img/hero.png)
+
 ## Requirements
 
 - A spa (hot tub) with a **Gecko Alliance** control system and the
@@ -143,6 +145,10 @@ the frontend: there is nothing else to install. It is in the card picker as
 - **Light on phones:** the 3D code (three.js, about 130 KB compressed) is
   downloaded only when the drawing is shown; the drawing slows down when
   nothing moves and stops when it is off screen.
+
+![Some of the 36 Wellis models, seen from above](docs/img/models.png)
+
+![Tiled room with teak cladding](docs/img/card-room-teak.png)
 
 The full guide, with pictures and every option, is in
 [docs/card.md](docs/card.md).

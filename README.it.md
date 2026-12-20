@@ -11,6 +11,8 @@ originale, e può prenderne le entità (vedi sotto).
 Funziona con tutte le schede che geckolib supporta: crea le entità solo per
 quello che la scheda collegata ha davvero.
 
+![La card: pannello intero, pannello compatto e un altro modello su una pedana di legno](docs/img/hero.png)
+
 ## Requisiti
 
 - Una spa (minipiscina, idromassaggio) con un sistema di controllo **Gecko
@@ -153,6 +155,10 @@ frontend: non c'è altro da installare. Si trova tra le card come
 - **Leggera sul telefono:** il codice 3D (three.js, circa 130 KB compressi) si
   scarica solo quando il disegno è visibile; il disegno rallenta quando nulla
   si muove e si ferma fuori dallo schermo.
+
+![Alcuni dei 36 modelli Wellis, visti dall'alto](docs/img/models.png)
+
+![Stanza piastrellata con fiancata teak](docs/img/card-room-teak.png)
 
 La guida completa, con le immagini e tutte le opzioni, è in
 [docs/card.it.md](docs/card.it.md).
