@@ -14,6 +14,8 @@ from typing import TYPE_CHECKING, Any
 from geckolib import Observable
 from homeassistant.helpers.entity import Entity
 
+from .names import translated
+
 if TYPE_CHECKING:
     from homeassistant.const import EntityCategory
 
@@ -42,7 +44,11 @@ class SpaEntity(Entity):
         self._attr_unique_id = unique_id
         self._attr_device_info = spa.device_info
         if name is not None:
-            self._attr_name = name
+            # A known geckolib name is shown in the user's language.
+            if (known := translated(name)) is not None:
+                self._attr_translation_key, self._attr_translation_placeholders = known
+            else:
+                self._attr_name = name
         if entity_category is not None:
             self._attr_entity_category = entity_category
         if icon is not None:

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Entity names that come from geckolib ("Pump 1", "Heater", "Rinse filter
+  due"…) are now translated; Italian added. Entity ids do not change.
+- Fixed the Home Assistant 2026.12 warnings about `DeviceInfo` and
+  `UNDEFINED`.
+
 ## 0.1.0
 
 First version.

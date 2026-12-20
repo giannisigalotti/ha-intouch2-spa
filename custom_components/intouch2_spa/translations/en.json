@@ -72,6 +72,27 @@
       },
       "economy_program_running": {
         "name": "Economy program running"
+      },
+      "circulating_pump": {
+        "name": "Circulating Pump"
+      },
+      "ozone": {
+        "name": "Ozone"
+      },
+      "heating": {
+        "name": "Heating"
+      },
+      "spa_in_use": {
+        "name": "Spa In Use"
+      },
+      "filter_clean": {
+        "name": "Filter Status:Clean"
+      },
+      "filter_purge": {
+        "name": "Filter Status:Purge"
+      },
+      "smart_winter_active": {
+        "name": "Smart Winter Mode:Active"
       }
     },
     "sensor": {
@@ -95,6 +116,133 @@
       },
       "economy_program_available": {
         "name": "Economy program available"
+      },
+      "smart_winter_risk": {
+        "name": "Smart Winter Mode:Risk"
+      },
+      "errors": {
+        "name": "Error(s)"
+      },
+      "rf_channel": {
+        "name": "RF Channel"
+      },
+      "rf_signal": {
+        "name": "RF Signal"
+      },
+      "status": {
+        "name": "Status"
+      },
+      "ping": {
+        "name": "Ping"
+      },
+      "current_temperature": {
+        "name": "Current Temperature"
+      },
+      "target_temperature": {
+        "name": "Target Temperature"
+      },
+      "real_target_temperature": {
+        "name": "Real Target Temperature"
+      },
+      "last_data": {
+        "name": "Last Data"
+      },
+      "pump_state": {
+        "name": "Pump {number} State"
+      },
+      "rinse_filter_due": {
+        "name": "Rinse filter due"
+      },
+      "clean_filter_due": {
+        "name": "Clean filter due"
+      },
+      "change_water_due": {
+        "name": "Change water due"
+      },
+      "check_spa_due": {
+        "name": "Check Spa due"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Light"
+      }
+    },
+    "climate": {
+      "heater": {
+        "name": "Heater"
+      }
+    },
+    "water_heater": {
+      "heater": {
+        "name": "Heater"
+      }
+    },
+    "fan": {
+      "blower": {
+        "name": "Blower"
+      },
+      "blower_n": {
+        "name": "Blower {number}"
+      },
+      "pump": {
+        "name": "Pump {number}"
+      }
+    },
+    "button": {
+      "reconnect": {
+        "name": "Reconnect"
+      },
+      "resync": {
+        "name": "Resync"
+      },
+      "snapshot": {
+        "name": "Snapshot"
+      },
+      "key_light": {
+        "name": "Key Light"
+      },
+      "key_temperature_up": {
+        "name": "Key Temperature Up"
+      },
+      "key_temperature_down": {
+        "name": "Key Temperature Down"
+      },
+      "key_pump": {
+        "name": "Key Pump {number}"
+      }
+    },
+    "select": {
+      "keypad_backlight": {
+        "name": "Keypad Backlight"
+      },
+      "lock_mode": {
+        "name": "Lock Mode"
+      },
+      "watercare": {
+        "name": "WaterCare"
+      }
+    },
+    "switch": {
+      "economy_mode": {
+        "name": "Economy Mode"
+      },
+      "standby": {
+        "name": "Standby"
+      }
+    },
+    "date": {
+      "rinse_filter_due": {
+        "name": "Rinse filter due"
+      },
+      "clean_filter_due": {
+        "name": "Clean filter due"
+      },
+      "change_water_due": {
+        "name": "Change water due"
+      },
+      "check_spa_due": {
+        "name": "Check Spa due"
       }
     }
   },

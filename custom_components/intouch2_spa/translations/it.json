@@ -72,6 +72,27 @@
       },
       "economy_program_running": {
         "name": "Programma economico in corso"
+      },
+      "circulating_pump": {
+        "name": "Pompa di circolazione"
+      },
+      "ozone": {
+        "name": "Ozono"
+      },
+      "heating": {
+        "name": "Riscaldamento in corso"
+      },
+      "spa_in_use": {
+        "name": "Spa in uso"
+      },
+      "filter_clean": {
+        "name": "Filtro: pulizia"
+      },
+      "filter_purge": {
+        "name": "Filtro: spurgo"
+      },
+      "smart_winter_active": {
+        "name": "Modalità invernale smart attiva"
       }
     },
     "sensor": {
@@ -95,6 +116,133 @@
       },
       "economy_program_available": {
         "name": "Programma economico disponibile"
+      },
+      "smart_winter_risk": {
+        "name": "Rischio gelo"
+      },
+      "errors": {
+        "name": "Errori"
+      },
+      "rf_channel": {
+        "name": "Canale radio"
+      },
+      "rf_signal": {
+        "name": "Segnale radio"
+      },
+      "status": {
+        "name": "Stato"
+      },
+      "ping": {
+        "name": "Ping"
+      },
+      "current_temperature": {
+        "name": "Temperatura attuale"
+      },
+      "target_temperature": {
+        "name": "Temperatura impostata"
+      },
+      "real_target_temperature": {
+        "name": "Temperatura impostata effettiva"
+      },
+      "last_data": {
+        "name": "Ultimo dato"
+      },
+      "pump_state": {
+        "name": "Stato pompa {number}"
+      },
+      "rinse_filter_due": {
+        "name": "Scadenza risciacquo filtro"
+      },
+      "clean_filter_due": {
+        "name": "Scadenza pulizia filtro"
+      },
+      "change_water_due": {
+        "name": "Scadenza cambio acqua"
+      },
+      "check_spa_due": {
+        "name": "Scadenza controllo spa"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Luce"
+      }
+    },
+    "climate": {
+      "heater": {
+        "name": "Riscaldatore"
+      }
+    },
+    "water_heater": {
+      "heater": {
+        "name": "Riscaldatore"
+      }
+    },
+    "fan": {
+      "blower": {
+        "name": "Soffiante"
+      },
+      "blower_n": {
+        "name": "Soffiante {number}"
+      },
+      "pump": {
+        "name": "Pompa {number}"
+      }
+    },
+    "button": {
+      "reconnect": {
+        "name": "Riconnetti"
+      },
+      "resync": {
+        "name": "Risincronizza"
+      },
+      "snapshot": {
+        "name": "Istantanea"
+      },
+      "key_light": {
+        "name": "Tasto luce"
+      },
+      "key_temperature_up": {
+        "name": "Tasto temperatura su"
+      },
+      "key_temperature_down": {
+        "name": "Tasto temperatura giù"
+      },
+      "key_pump": {
+        "name": "Tasto pompa {number}"
+      }
+    },
+    "select": {
+      "keypad_backlight": {
+        "name": "Retroilluminazione tastiera"
+      },
+      "lock_mode": {
+        "name": "Blocco tastiera"
+      },
+      "watercare": {
+        "name": "WaterCare"
+      }
+    },
+    "switch": {
+      "economy_mode": {
+        "name": "Modalità economica"
+      },
+      "standby": {
+        "name": "Standby"
+      }
+    },
+    "date": {
+      "rinse_filter_due": {
+        "name": "Scadenza risciacquo filtro"
+      },
+      "clean_filter_due": {
+        "name": "Scadenza pulizia filtro"
+      },
+      "change_water_due": {
+        "name": "Scadenza cambio acqua"
+      },
+      "check_spa_due": {
+        "name": "Scadenza controllo spa"
       }
     }
   },

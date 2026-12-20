@@ -10,6 +10,12 @@ import re
 import geckolib.driver.packs as packs_pkg
 import pytest
 
+from custom_components.intouch2_spa.names import (
+    FIXED,
+    PLATFORMS as NAME_PLATFORMS,
+    TEXTS,
+    translated,
+)
 from custom_components.intouch2_spa.registers import (
     BINARY_SENSORS,
     ERROR_NAMES,
@@ -106,15 +112,32 @@ def test_numeric_error_codes_are_left_out() -> None:
 
 def test_every_translation_key_is_translated() -> None:
     root = Path(__file__).parents[1] / "custom_components" / "intouch2_spa"
-    wanted = {
+    wanted: dict[str, set[str]] = {
         "sensor": {r.translation_key for r in SENSORS},
         "binary_sensor": {r.translation_key for r in BINARY_SENSORS}
         | set(ERROR_NAMES.values()),
     }
+    for key, platforms in NAME_PLATFORMS.items():
+        for platform in platforms:
+            wanted.setdefault(platform, set()).add(key)
     for path in (root / "strings.json", *(root / "translations").glob("*.json")):
         entity = json.loads(path.read_text())["entity"]
+        assert sorted(entity) == sorted(wanted), path.name
         for platform, keys in wanted.items():
             assert sorted(keys ^ set(entity[platform])) == [], (path.name, platform)
+
+
+def test_geckolib_names_are_translated() -> None:
+    assert translated("Pump 1") == ("pump", {"number": "1"})
+    assert translated("Key Pump 2") == ("key_pump", {"number": "2"})
+    assert translated("Pump 1 State") == ("pump_state", {"number": "1"})
+    assert translated("Heater") == ("heater", {})
+    assert translated("Something new") is None
+    # Every key has a text, and the English text is the geckolib name.
+    assert set(TEXTS) == set(NAME_PLATFORMS)
+    for name, key in FIXED.items():
+        if key != "light":
+            assert TEXTS[key][0] == name
 
 
 @pytest.mark.parametrize(
