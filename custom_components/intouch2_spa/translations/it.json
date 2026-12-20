@@ -34,9 +34,6 @@
       "overheat_error": {
         "name": "Errore surriscaldamento"
       },
-      "regulation_probe_error": {
-        "name": "Errore sonda di regolazione"
-      },
       "temperature_not_valid": {
         "name": "Temperatura non valida"
       },
@@ -52,17 +49,11 @@
       "pump_2_high_speed_relay_stuck": {
         "name": "Relè velocità alta pompa 2 bloccato"
       },
-      "ambient_overheat": {
-        "name": "Surriscaldamento ambiente"
-      },
       "filtration_suspended_by_error": {
         "name": "Filtrazione sospesa per un errore"
       },
       "filtration_suspended_by_use": {
         "name": "Filtrazione sospesa per uso"
-      },
-      "filtration_suspended_by_overheat": {
-        "name": "Filtrazione sospesa per surriscaldamento"
       },
       "economy_program_enabled": {
         "name": "Programma economico abilitato"
@@ -90,6 +81,12 @@
       },
       "smart_winter_active": {
         "name": "Modalità invernale smart attiva"
+      },
+      "ambient_overheat_level_2": {
+        "name": "Surriscaldamento ambiente livello 2"
+      },
+      "filtration_suspended_by_ot": {
+        "name": "Filtrazione sospesa per OT"
       }
     },
     "sensor": {

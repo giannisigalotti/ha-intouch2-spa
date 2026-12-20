@@ -115,7 +115,8 @@ async def test_takeover_keeps_ids_names_and_history_keys(
             assert entry.disabled_by is None
         assert ent_reg.async_get("fan.idromassaggio_pump_1").icon == "mdi:pump"
         # No twin left; the other entities follow the device name.
-        assert not any(eid.endswith("_2") for eid in new_ids.values())
+        twins = [e for e in new_ids.values() if e.endswith("_2")]
+        assert twins in ([], ["binary_sensor.idromassaggio_ambient_overheat_level_2"])
         extra = [eid for k, eid in new_ids.items() if k not in old_ids]
         assert extra
         assert all(eid.split(".")[1].startswith("idromassaggio_") for eid in extra)

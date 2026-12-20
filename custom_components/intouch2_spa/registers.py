@@ -188,7 +188,7 @@ BINARY_SENSORS: tuple[SpaBinarySensorDescription, ...] = (
     ),
     SpaBinarySensorDescription(
         key="FiltSuspendedByOT",
-        translation_key="filtration_suspended_by_overheat",
+        translation_key="filtration_suspended_by_ot",
         icon="mdi:pause-circle-outline",
     ),
     SpaBinarySensorDescription(
@@ -208,17 +208,18 @@ BINARY_SENSORS: tuple[SpaBinarySensorDescription, ...] = (
 # lists them in ``error_keys`` (the same list behind its single "Error(s)"
 # text), so every board gets one binary sensor per error, without guessing.
 # Known errors get a translated name; any other keeps its register name.
+# Only names that are plain translations of the register name are kept here:
+# nothing is guessed (Gecko only documents the thermal fuse and stuck relays).
 ERROR_NAMES: Mapping[str, str] = {
     "ThermFuseErr": "thermal_fuse_error",
     "ThermistanceErr": "probe_error",
     "RegOverHeat": "overheat_error",
-    "RhRegProbeErr": "regulation_probe_error",
     "TempNotValid": "temperature_not_valid",
     "HeaterStuck": "heater_relay_stuck",
     "RelayStuck": "relay_stuck",
     "P1HStuck": "pump_1_high_speed_relay_stuck",
     "P2HStuck": "pump_2_high_speed_relay_stuck",
-    "AmbiantOHLevel2": "ambient_overheat",
+    "AmbiantOHLevel2": "ambient_overheat_level_2",
     "FiltSuspendedByErr": "filtration_suspended_by_error",
 }
 

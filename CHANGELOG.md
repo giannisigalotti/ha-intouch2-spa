@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Error names: only plain translations of the register name are kept. The
+  "Water too hot" and "Regulation probe error" labels were guesses and are
+  gone (`OverTemp` and `RhRegProbeErr` show their register name); the
+  ambient overheat one now says level 2, and "filtration suspended by
+  overheat" became "by OT".
 - The pump and light timers are now "time left" sensors in minutes (confirmed on
   a real spa: they count down); the standby one stays off by default.
 

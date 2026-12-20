@@ -34,9 +34,6 @@
       "overheat_error": {
         "name": "Overheat error"
       },
-      "regulation_probe_error": {
-        "name": "Regulation probe error"
-      },
       "temperature_not_valid": {
         "name": "Temperature not valid"
       },
@@ -52,17 +49,11 @@
       "pump_2_high_speed_relay_stuck": {
         "name": "Pump 2 high speed relay stuck"
       },
-      "ambient_overheat": {
-        "name": "Ambient overheat"
-      },
       "filtration_suspended_by_error": {
         "name": "Filtration suspended by an error"
       },
       "filtration_suspended_by_use": {
         "name": "Filtration suspended by use"
-      },
-      "filtration_suspended_by_overheat": {
-        "name": "Filtration suspended by overheat"
       },
       "economy_program_enabled": {
         "name": "Economy program enabled"
@@ -90,6 +81,12 @@
       },
       "smart_winter_active": {
         "name": "Smart Winter Mode:Active"
+      },
+      "ambient_overheat_level_2": {
+        "name": "Ambient overheat level 2"
+      },
+      "filtration_suspended_by_ot": {
+        "name": "Filtration suspended by OT"
       }
     },
     "sensor": {
