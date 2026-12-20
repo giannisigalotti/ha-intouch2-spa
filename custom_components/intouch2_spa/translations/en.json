@@ -40,9 +40,6 @@
       "temperature_not_valid": {
         "name": "Temperature not valid"
       },
-      "water_too_hot": {
-        "name": "Water too hot"
-      },
       "heater_relay_stuck": {
         "name": "Heater relay stuck"
       },

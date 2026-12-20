@@ -99,7 +99,7 @@ ECCEZIONI: dict[str, tuple[str, str]] = {
     "PackLogTrig": ("identità", "livello del log della scheda"),
     "Heating": ("stato", "riscaldamento in corso (già esposto)"),
     "CheckFlo": ("errore", "controllare il flusso (punto 4)"),
-    "OverTemp": ("errore", "acqua troppo calda (punto 4)"),
+    "OverTemp": ("errore", "significato NON confermato (punto 4)"),
     "TempNotValid": ("errore", "sonda non valida (punto 4)"),
     "StickDetected": ("errore", "relè incollato? da verificare (punto 4)"),
     "SwmRisk": ("stato", "rischio gelo (modalità invernale)"),

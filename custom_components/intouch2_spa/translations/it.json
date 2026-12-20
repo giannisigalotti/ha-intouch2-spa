@@ -40,9 +40,6 @@
       "temperature_not_valid": {
         "name": "Temperatura non valida"
       },
-      "water_too_hot": {
-        "name": "Acqua troppo calda"
-      },
       "heater_relay_stuck": {
         "name": "Relè riscaldatore bloccato"
       },

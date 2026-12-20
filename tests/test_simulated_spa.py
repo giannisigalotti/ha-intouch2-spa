@@ -78,7 +78,7 @@ async def test_entities_of_an_inyj(
             "binary_sensor/Overheat error",
             "binary_sensor/Regulation probe error",
             "binary_sensor/Temperature not valid",
-            "binary_sensor/Water too hot",
+            "binary_sensor/OverTemp",
             "binary_sensor/Heater relay stuck",
             "binary_sensor/Relay stuck",
             "binary_sensor/Pump 1 high speed relay stuck",

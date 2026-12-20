@@ -118,7 +118,7 @@ Errori e diagnostica del riscaldatore: solo lettura (punto 4, errori separati).
 | `inTCipDelay` | InthermStatus | log | 311 |  | word | R |  |  |  |
 | `StickDetected` | MiscStatus | log | 274 | 6 | bool | R |  |  | relè incollato? da verificare (punto 4) |
 | `CheckFlo` | RegulationStatus | log | 280 | 2 | bool | R |  |  | controllare il flusso (punto 4) |
-| `OverTemp` | RegulationStatus | log | 274 | 1 | bool | R |  |  | acqua troppo calda (punto 4) |
+| `OverTemp` | RegulationStatus | log | 274 | 1 | bool | R |  |  | significato NON confermato: acceso anche con la spa regolare (punto 4) |
 | `TempNotValid` | RegulationStatus | log | 279 | 2 | bool | R |  | const | sonda non valida (punto 4) |
 
 ## Installatore (86)

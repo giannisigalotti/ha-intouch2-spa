@@ -214,7 +214,6 @@ ERROR_NAMES: Mapping[str, str] = {
     "RegOverHeat": "overheat_error",
     "RhRegProbeErr": "regulation_probe_error",
     "TempNotValid": "temperature_not_valid",
-    "OverTemp": "water_too_hot",
     "HeaterStuck": "heater_relay_stuck",
     "RelayStuck": "relay_stuck",
     "P1HStuck": "pump_1_high_speed_relay_stuck",
