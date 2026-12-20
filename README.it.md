@@ -101,6 +101,9 @@ frontend: non c'è altro da installare. Si trova tra le card come
 - **Spa in 3D** disegnata nel codice (niente foto), da girare col dito. La
   luce mostra lo stato e il colore veri, l'acqua ribolle con la velocità della
   pompa, sale il vapore quando riscalda.
+- Nel disegno 3D ci sono solo vasche **Wellis** (è la spa dell'autore); l'integrazione
+  e tutti i comandi funzionano con qualsiasi spa che usa un modulo in.touch2,
+  di qualunque marca.
 - Il **modello** si sceglie nelle impostazioni della card, non si ricava mai
   dalla scheda: 36 modelli Wellis più una vasca rotonda generica (misure e posti
   dalle pagine del costruttore, ordine dei posti approssimato).

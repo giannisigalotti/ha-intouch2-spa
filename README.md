@@ -93,6 +93,9 @@ the frontend: there is nothing else to install. It is in the card picker as
 - **3D spa** drawn in code (no photos), which you can turn with a finger. The
   spa light shows its real state and colour, the water bubbles with the pump
   speed, steam rises while heating.
+- Only **Wellis** tubs are drawn in 3D (that is the spa of the author); the
+  integration itself and every control work with any spa that uses an
+  in.touch2 module, whatever the brand.
 - The **model** is chosen in the card settings, never guessed from the board:
   36 Wellis models plus a generic round tub (sizes and seat counts from the
   manufacturer's pages, seat order approximate). Also the
