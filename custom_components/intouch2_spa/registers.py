@@ -22,7 +22,6 @@ from homeassistant.components.binary_sensor import (
 )
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntityDescription
 from homeassistant.const import EntityCategory, UnitOfTime
-from homeassistant.helpers.typing import UNDEFINED
 
 # Installer registers: never writable, whatever the future rows say.
 NEVER_WRITE: frozenset[str] = frozenset(
@@ -200,11 +199,16 @@ def error_descriptions(
         if not isinstance(accessor, GeckoBoolStructAccessor):
             continue  # numeric error codes are not on/off: left out for now
         translation_key = ERROR_NAMES.get(key)
+        # A translated name, or else the register name.
+        naming: dict[str, Any] = (
+            {"name": key}
+            if translation_key is None
+            else {"translation_key": translation_key}
+        )
         rows.append(
             SpaBinarySensorDescription(
                 key=key,
-                translation_key=translation_key,
-                name=key if translation_key is None else UNDEFINED,
+                **naming,
                 device_class=BinarySensorDeviceClass.PROBLEM,
                 entity_category=EntityCategory.DIAGNOSTIC,
                 entity_registry_enabled_default=not key.startswith(SLAVE_PREFIX),

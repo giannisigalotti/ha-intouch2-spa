@@ -124,23 +124,28 @@ class SpaConnection(GeckoAsyncSpaMan):
     @property
     def device_info(self) -> DeviceInfo:
         """Device shown in Home Assistant for this spa."""
-        info = DeviceInfo(
-            identifiers={(DOMAIN, self.unique_id)},
-            name=self.spa_name,
-            manufacturer="Gecko Alliance",
-        )
+        # Built in one go: Home Assistant no longer lets a DeviceInfo be
+        # changed after it is made.
+        details: dict[str, str] = {}
         facade = self.ready_facade
         if facade is not None:
             spa = facade.spa
-            info["model"] = f"{spa.pack} {spa.version}"
-            info["sw_version"] = (
-                f"SpaPack v{spa.revision} Config {spa.config_version} "
-                f"Log {spa.log_version}"
-            )
-            info["hw_version"] = (
-                f"EN {spa.intouch_version_en} CO {spa.intouch_version_co}"
-            )
-        return info
+            details = {
+                "model": f"{spa.pack} {spa.version}",
+                "sw_version": (
+                    f"SpaPack v{spa.revision} Config {spa.config_version} "
+                    f"Log {spa.log_version}"
+                ),
+                "hw_version": (
+                    f"EN {spa.intouch_version_en} CO {spa.intouch_version_co}"
+                ),
+            }
+        return DeviceInfo(
+            identifiers={(DOMAIN, self.unique_id)},
+            name=self.spa_name,
+            manufacturer="Gecko Alliance",
+            **details,
+        )
 
 
 class _SpaFinder(GeckoAsyncSpaMan):
