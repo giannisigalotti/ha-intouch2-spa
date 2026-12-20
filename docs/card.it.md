@@ -23,6 +23,10 @@ frontend).
   Assistant non ha colore, imposta `light_color`.
 - Le **bolle** crescono con la velocità delle pompe, la **schiuma** compare
   con una pompa al massimo, il **vapore** sale mentre la spa scalda.
+- Il tasto rotondo sotto quello della rotazione apre una riga di colori per le
+  luci nel disegno; ogni dispositivo ricorda la scelta. Cambia solo il disegno,
+  non la luce vera (la maggior parte delle spa ha una luce accesa/spenta), e
+  sparisce se la luce in Home Assistant ha un colore suo.
 - Trascina per girare la vasca, pizzica per ingrandire. Il disegno rallenta
   quando non succede nulla e si ferma quando è fuori schermo.
 

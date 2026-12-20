@@ -4,7 +4,7 @@ const TEXT = {
   en: {
     target: "Set", heating: "Heating", heating_on: "On", heating_off: "Idle",
     errors: "Errors", no_errors: "None", light: "Light", pump: "Pump", eco: "Eco",
-    standby: "Standby", keypad: "Keypad", backlight: "Backlight", rotate: "Rotate", expand: "Full panel", collapse: "Compact panel",
+    standby: "Standby", keypad: "Keypad", backlight: "Backlight", rotate: "Rotate", light_pick: "Light colour in the drawing (the real light is not changed)", expand: "Full panel", collapse: "Compact panel",
     off: "Off", low: "Low", high: "High", filtration: "Filtration",
     filtration_value: (n, h, s) => `${n} × ${h} from ${s}`, due_in: (d) => (d <= 0 ? "now" : d === 1 ? "in 1 day" : `in ${d} days`),
     no_spa: "No in.touch2 spa found. Choose the device in the card settings.",
@@ -32,7 +32,7 @@ const TEXT = {
   it: {
     target: "Impostata", heating: "Riscalda", heating_on: "In corso", heating_off: "Fermo",
     errors: "Errori", no_errors: "Nessuno", light: "Luce", pump: "Pompa", eco: "Eco",
-    standby: "Standby", keypad: "Tastiera", backlight: "Retroill.", rotate: "Gira", expand: "Pannello intero", collapse: "Pannello compatto",
+    standby: "Standby", keypad: "Tastiera", backlight: "Retroill.", rotate: "Gira", light_pick: "Colore della luce nel disegno (la luce vera non cambia)", expand: "Pannello intero", collapse: "Pannello compatto",
     off: "Spenta", low: "Bassa", high: "Alta", filtration: "Filtrazione",
     filtration_value: (n, h, s) => `${n} × ${h} dalle ${s}`, due_in: (d) => (d <= 0 ? "adesso" : d === 1 ? "domani" : `tra ${d} giorni`),
     no_spa: "Nessuna spa in.touch2 trovata. Scegli il dispositivo nelle impostazioni della card.",

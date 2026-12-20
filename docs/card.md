@@ -22,6 +22,10 @@ companion app: Settings → Companion app → Debugging → Reset frontend cache
   Home Assistant has no colour, set `light_color`.
 - **Bubbles** that grow with the speed of the pumps, **foam** when a pump is on
   high, **steam** while the spa is heating.
+- The round button under the rotate one opens a row of colours for the lights in
+  the drawing; each device remembers its choice. It changes only the drawing,
+  not the real light (most spas have an on/off light), and it is hidden when the
+  light in Home Assistant has a colour of its own.
 - Drag to turn the tub, pinch to zoom. The drawing moves slowly when nothing
   happens and stops when it is off screen.
 

@@ -8,6 +8,8 @@ import "./editor.js";
 
 const VERSION = "0.1.3";
 const DEFAULT_COLOR = "#2E9BFF";
+// Colours offered for the lights in the drawing (the real light is not changed).
+const PALETTE = ["#2E9BFF", "#27d3e6", "#33d17a", "#f5e03a", "#ff9a2e", "#ff3b3b", "#e63fd0", "#9b5cff", "#ffffff"];
 
 const STYLE = `
 :host{display:block}
@@ -30,6 +32,12 @@ ha-card{overflow:hidden;padding:0 0 4px}
 .view .tag{position:absolute;left:10px;bottom:8px;color:#fff;font-size:12px;opacity:.75;pointer-events:none}
 .view button.spin{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;cursor:pointer;font-size:16px}
 .view button.spin.on{background:rgba(255,255,255,.25)}
+.view button.pal{position:absolute;right:8px;top:48px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;cursor:pointer;font-size:16px;display:none}
+.view button.pal.show{display:block}
+.view .swatches{position:absolute;right:48px;top:48px;display:none;gap:6px;padding:6px 8px;border-radius:18px;background:rgba(0,0,0,.45)}
+.view .swatches.open{display:flex}
+.view .swatches i{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,255,255,.5)}
+.view .swatches i.sel{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.4)}
 button{font:inherit;color:var(--primary-text-color);background:transparent;border:1px solid var(--divider-color);border-radius:10px;padding:8px 12px;cursor:pointer}
 button.on{background:rgba(var(--rgb-primary-color),.12);color:var(--primary-color);border-color:var(--primary-color)}
 button:disabled{opacity:.4;cursor:default}
@@ -118,7 +126,7 @@ class InTouch2SpaCard extends HTMLElement {
       <div id="main"></div>
     </ha-card>
     <template id="parts">
-      <div class="sec" data-s="view"><div class="view" id="view"><span class="tag" id="tag"></span><button class="spin on" id="spin">⟳</button></div></div>
+      <div class="sec" data-s="view"><div class="view" id="view"><span class="tag" id="tag"></span><button class="spin on" id="spin">⟳</button><button class="pal" id="pal">◐</button><div class="swatches" id="swatches"></div></div></div>
       <div class="sec" data-s="temperature"><div class="top">
         <button class="ib" id="dn">−</button>
         <svg class="ring" id="ring" viewBox="0 0 80 80" width="96" height="96">
@@ -167,6 +175,18 @@ class InTouch2SpaCard extends HTMLElement {
       $("spin").classList.toggle("on", this._spin);
     };
     this._spin = true;
+    const sw = $("swatches");
+    for (const c of PALETTE) { const d = document.createElement("i"); d.style.background = c; d.dataset.c = c; sw.appendChild(d); }
+    $("pal").onclick = () => sw.classList.toggle("open");
+    sw.onclick = (ev) => {
+      const c = ev.target?.dataset?.c;
+      if (!c) return;
+      this._drawColor = c;
+      try { localStorage.setItem(`${this._modeKey()}-color`, c); } catch (_) { /* private mode */ }
+      sw.classList.remove("open");
+      this._update();
+    };
+    try { this._drawColor = localStorage.getItem(`${this._modeKey()}-color`) || null; } catch (_) { this._drawColor = null; }
     this._layout();
   }
 
@@ -254,13 +274,17 @@ class InTouch2SpaCard extends HTMLElement {
     const heating = climate ? climate.attributes.hvac_action === "heating" : (st(e.heater)?.state || "").toLowerCase() === "heating";
     const rgb = light?.attributes.rgb_color;
     const hex = (c) => `#${c.map((v) => Number(v).toString(16).padStart(2, "0")).join("")}`;
-    const color = rgb ? hex(rgb) : Array.isArray(cfg.light_color) ? hex(cfg.light_color) : cfg.light_color || DEFAULT_COLOR;
+    const color = rgb ? hex(rgb) : this._drawColor || (Array.isArray(cfg.light_color) ? hex(cfg.light_color) : cfg.light_color || DEFAULT_COLOR);
+    // The picker only colours the drawing: it is hidden when the real light has a colour of its own.
+    $("pal").classList.toggle("show", !rgb);
+    for (const i of $("swatches").children) i.classList.toggle("sel", i.dataset.c.toLowerCase() === color.toLowerCase());
     this._scene?.setModel(cfg.model);
     this._scene?.setCladding(cfg.cladding);
     this._scene?.setSurroundings({ floor: cfg.floor || "stone", backdrop: cfg.backdrop || "evening", wall: cfg.wall || "tiles", wall_color: cfg.wall_color || "cream" });
     this._scene?.setState({ light: light?.state === "on", color, pump: Math.max(0, ...e.pumps.map((id) => pumpLevel(st(id)))), heat: heating });
     $("tag").textContent = t.models[cfg.model] || MODEL_NAMES[cfg.model] || "";
     $("spin").title = t.rotate;
+    $("pal").title = t.light_pick;
 
     // temperature
     const unavailable = !control || control.state === "unavailable";
