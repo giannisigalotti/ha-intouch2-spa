@@ -2,6 +2,8 @@
 
 ## 0.1.3
 
+- Card: Mars now follows the top view of its product page (loungers head to
+  head on the short wall, one seat at the other end).
 - Card: for 16 Wellis models (Everest, Kilimanjaro, Elbrus, Atlas, Mandala,
   Teide, Prague, Malaga, Lima, Manhattan, Vienna, Lugano, Mont Blanc, Monte
   Rosa, Houston, Hercules) the seats, and so the jets and bubbles, follow the

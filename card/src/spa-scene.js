@@ -18,8 +18,10 @@ const claddingColor = (c) => CLADDING[c] || (/^#[0-9a-f]{6}$/i.test(c || "") ? c
 // model has the rim wave. Seats: [type, x, z, ry]; ry turns the seat so that its
 // back faces the wall (0: back wall, PI: front, PI/2: left, -PI/2: right).
 export const MODELS = {
-  mars: { name: "Wellis Mars", note: "2 sedute reclinabili, come la tua", W: 2.13, D: 1.6, openR: 0.2, step: "front", noBackWave: true,
-    seats: [["lounger", -0.34, 0, 0], ["lounger", 0.34, 0, 0]], skimmer: [-0.34, "front"] },
+  // Mars P&P: the two loungers have their heads on a short wall, side by side,
+  // the single seat is at the opposite end (seats: LAYOUTS.mars).
+  mars: { name: "Wellis Mars", note: "2 lettini + 1 seduta · posti dal catalogo", W: 1.6, D: 2.13, openR: 0.2, step: [0, 0.2, 0.3, 0.56], noBackWave: true,
+    seats: [], skimmer: [0, "front"] },
   kilimanjaro: { name: "Kilimanjaro Life", note: "1 lettino + 5 sedute", W: 2.36, D: 2.36, openR: 0.3, step: [0, 0, 0.42, 0.42],
     seats: [["lounger", -0.72, -0.35, 0], ["seat", 0.0, -0.73, 0], ["seat", 0.62, -0.73, 0], ["seat", 0.73, 0.08, -P / 2], ["seat", 0.62, 0.73, P], ["seat", 0.0, 0.73, P]], skimmer: [-0.7, "front"] },
   olympus: { name: "Olympus Life", note: "2 lettini + 7 sedute", W: 3.56, D: 2.31, openR: 0.32, step: [0.35, 0, 0.5, 0.42],

@@ -86,10 +86,10 @@ ricavata dalla scheda, perché la scheda non dice in che vasca si trova.
 | Vienna Life | `vienna_life` | 2.31 × 2.31 | 0 | 7 |
 | Wellis Mars | `mars` | 2.13 × 1.6 | 2 | 1 |
 
-**Quanto è fedele?** Per 16 modelli (Everest, Kilimanjaro, Elbrus, Atlas,
+**Quanto è fedele?** Per 17 modelli (Mars, Everest, Kilimanjaro, Elbrus, Atlas,
 Mandala, Teide, Prague, Malaga, Lima, Manhattan, Vienna, Lugano, Mont Blanc,
 Monte Rosa, Houston, Hercules) la posizione di ogni posto è letta dalla vista
-dall'alto del catalogo del costruttore, e i getti (con le bolle che ne escono)
+dall'alto del catalogo o della scheda prodotto del costruttore, e i getti (con le bolle che ne escono)
 sono disegnati davanti a ogni seduta. I getti sono raggruppati per seduta, non
 messi uno a uno. Misure, numero di lettini e di sedute vengono dalle
 schede prodotto del costruttore, lette a dicembre 2026 (le versioni che
