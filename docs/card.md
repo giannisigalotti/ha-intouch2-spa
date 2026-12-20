@@ -85,10 +85,15 @@ guessed from the board, because the board does not say which tub it is in.
 | Vienna Life | `vienna_life` | 2.31 × 2.31 | 0 | 7 |
 | Wellis Mars | `mars` | 2.13 × 1.6 | 2 | 1 |
 
-**How accurate is it?** Sizes, number of loungers and number of upright seats
+**How accurate is it?** For 16 models (Everest, Kilimanjaro, Elbrus, Atlas,
+Mandala, Teide, Prague, Malaga, Lima, Manhattan, Vienna, Lugano, Mont Blanc,
+Monte Rosa, Houston, Hercules) the position of every seat was read from the
+top view in the manufacturer's catalogue, and the jets (and the bubbles that
+rise from them) are drawn in front of each seat. Jets are grouped per seat, not
+placed one by one. Sizes, number of loungers and number of upright seats of every model
 come from the product pages of the manufacturer, read in December 2026
 (versions that differ only in finish, such as Premium, Deluxe or Essential,
-share one entry). The **order of the seats** is not taken from any plan: the
+share one entry). For the other models the **order of the seats** is not taken from any plan: the
 loungers are drawn against the back wall and the other seats are spread
 around the walls. Treat it as a faithful size and seat count, not as a
 floor plan. The drawings are original; no photos or drawings of the

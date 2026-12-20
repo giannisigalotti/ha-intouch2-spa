@@ -2,6 +2,7 @@
 // light colour, bubbles by pump speed and steam while heating.
 // Units: metres. Origin: centre of the floor under the spa; y up.
 // three is pinned to r147: the lights are tuned for its legacy lighting.
+import { LAYOUTS } from "./models-layout.js";
 import { AUTO_MODELS } from "./models-data.js";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -30,6 +31,33 @@ export const MODELS = {
     seats: [0, 1, 2, 3, 4, 5].map((i) => { const a = (i / 6) * 2 * P + P / 6, r = 0.7; return ["seat", Math.cos(a) * r, Math.sin(a) * r, Math.atan2(-Math.cos(a), -Math.sin(a))]; }), skimmer: [0, "front"] },
 };
 
+// Skimmer on a wall, away from the seats.
+function pickSkimmer({ seats, W }) {
+  const ox = (W - 0.24) / 2;
+  for (const side of ["front", "back"]) {
+    for (const x of [0, -0.5, 0.5, -0.9, 0.9, -0.25, 0.25]) {
+      if (Math.abs(x) > ox - 0.25) continue;
+      const near = seats.some(([, sx, sz]) => (side === "front" ? sz > 0.3 : sz < -0.3) && Math.abs(sx - x) < 0.4);
+      if (!near) return [x, side];
+    }
+  }
+  return [0, "front"];
+}
+
+// Seats from a layout of models-layout.js: wall + position along it.
+function layoutSeats(W, D, layout) {
+  const RIMW = 0.12, hx = (W - 2 * RIMW) / 2 - 0.3, hz = (D - 2 * RIMW) / 2 - 0.3;
+  const CORNER = { bl: [-1, -1, P / 4], br: [1, -1, -P / 4], fl: [-1, 1, 3 * P / 4], fr: [1, 1, -3 * P / 4] };
+  return layout.map(([kind, wall, along = 0]) => {
+    const type = kind === "L" ? "lounger" : "seat", inward = kind === "L" ? 0.37 : 0;
+    if (CORNER[wall]) { const [sx, sz, rot] = CORNER[wall], k = inward / Math.SQRT2 + 0.05; return [type, sx * (hx - k), sz * (hz - k), rot]; }
+    if (wall === "b") return [type, along * hx, -hz + inward, 0];
+    if (wall === "f") return [type, along * hx, hz - inward, P];
+    if (wall === "r") return [type, hx - inward, along * hz, -P / 2];
+    return [type, -hx + inward, along * hz, P / 2];
+  });
+}
+
 // The other Wellis tubs: seats spread around the walls from their size and
 // number of loungers and upright seats (models-data.js). The order of the
 // seats is an approximation, not read from any drawing.
@@ -56,19 +84,12 @@ function autoSpec([name, W, D, loungers, uprights]) {
       d -= len(g);
     }
   }
-  // Skimmer on a wall, away from the seats.
-  let skimmer = [0, "front"];
-  search: for (const side of ["front", "back"]) {
-    for (const x of [0, -0.5, 0.5, -0.9, 0.9, -0.25, 0.25]) {
-      if (Math.abs(x) > ox - 0.25) continue;
-      const near = seats.some(([, sx, sz]) => (side === "front" ? sz > 0.3 : sz < -0.3) && Math.abs(sx - x) < 0.4);
-      if (!near) { skimmer = [x, side]; break search; }
-    }
-  }
+  const skimmer = pickSkimmer({ seats, W });
   return { name, note: `${loungers ? loungers + (loungers > 1 ? " lettini + " : " lettino + ") : ""}${uprights} sedute · disposizione indicativa`, W, D, openR: 0.3,
     step: Math.min(2 * ox, 2 * oz) >= 1.45 ? [0, 0, 0.42, 0.42] : undefined, seats, skimmer };
 }
 for (const [key, row] of Object.entries(AUTO_MODELS)) MODELS[key] = autoSpec(row);
+for (const [key, layout] of Object.entries(LAYOUTS)) { const m = MODELS[key]; m.seats = layoutSeats(m.W, m.D, layout); m.skimmer = pickSkimmer(m); m.note = m.note.replace("disposizione indicativa", "posti dal catalogo"); }
 
 
 /**

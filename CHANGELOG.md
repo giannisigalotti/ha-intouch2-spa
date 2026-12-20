@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3
+
+- Card: for 16 Wellis models (Everest, Kilimanjaro, Elbrus, Atlas, Mandala,
+  Teide, Prague, Malaga, Lima, Manhattan, Vienna, Lugano, Mont Blanc, Monte
+  Rosa, Houston, Hercules) the seats, and so the jets and bubbles, follow the
+  top view in the manufacturer's catalogue instead of an approximate layout.
+  Nothing from the catalogue is copied: only a few numbers per seat.
+
 ## 0.1.2
 
 - Card: Wellis models to choose from (sizes and seat counts from the
