@@ -1,6 +1,6 @@
 // Visual editor of the card: spa, drawing, panel mode, and which sections
 // and command tiles are shown, in which order.
-import { BACKDROPS, CLADDING, CONTROLS, FLOORS, MODEL_KEYS, MODEL_NAMES, SECTIONS } from "./catalog.js";
+import { BACKDROPS, CLADDING, WALLS, WALL_COLORS, CONTROLS, FLOORS, MODEL_KEYS, MODEL_NAMES, SECTIONS } from "./catalog.js";
 import { PLATFORM } from "./entities.js";
 import { texts } from "./i18n.js";
 
@@ -40,6 +40,8 @@ class InTouch2SpaCardEditor extends HTMLElement {
       { name: "cladding", selector: { select: { mode: "dropdown", options: Object.keys(CLADDING).map((k) => ({ value: k, label: t.claddings[k] || k })) } } },
       { name: "floor", selector: { select: { mode: "dropdown", options: FLOORS.map((k) => ({ value: k, label: t.floors[k] || k })) } } },
       { name: "backdrop", selector: { select: { mode: "dropdown", options: BACKDROPS.map((k) => ({ value: k, label: t.backdrops[k] || k })) } } },
+      { name: "wall", selector: { select: { mode: "dropdown", options: WALLS.map((k) => ({ value: k, label: t.walls[k] || k })) } } },
+      { name: "wall_color", selector: { select: { mode: "dropdown", options: Object.keys(WALL_COLORS).map((k) => ({ value: k, label: t.wall_colors[k] || k })) } } },
       { name: "light_color", selector: { color_rgb: {} } },
       { name: "mode", selector: { select: { mode: "dropdown", options: [{ value: "full", label: t.mode_full }, { value: "compact", label: t.mode_compact }] } } },
       { name: "collapsible", selector: { boolean: {} } },
@@ -71,7 +73,7 @@ class InTouch2SpaCardEditor extends HTMLElement {
     }
     this._form.hass = this._hass;
     this._form.schema = this._schema(t);
-    this._form.data = { compact_view: true, light_color: [46, 155, 255], floor: "stone", backdrop: "evening", mode: "full", collapsible: true, controls_columns: 3, ...this._config };
+    this._form.data = { compact_view: true, light_color: [46, 155, 255], floor: "stone", backdrop: "evening", wall: "tiles", wall_color: "cream", mode: "full", collapsible: true, controls_columns: 3, ...this._config };
     // An older "#rrggbb" text is shown in the colour picker as [r, g, b].
     const lc = this._config.light_color;
     if (typeof lc === "string" && /^#[0-9a-f]{6}$/i.test(lc)) this._form.data = { ...this._form.data, light_color: [1, 3, 5].map((i) => parseInt(lc.slice(i, i + 2), 16)) };

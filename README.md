@@ -94,7 +94,7 @@ the frontend: there is nothing else to install. It is in the card picker as
   spa light shows its real state and colour, the water bubbles with the pump
   speed, steam rises while heating.
 - The **model** is chosen in the card settings, never guessed from the board:
-  32 Wellis models plus a generic round tub (sizes and seat counts from the
+  36 Wellis models plus a generic round tub (sizes and seat counts from the
   manufacturer's pages, seat order approximate). Also the
   **cladding colour**, the **floor** (stone, wooden deck, light tiles, lawn,
   concrete) and the **surroundings** (garden in the evening, indoor room).

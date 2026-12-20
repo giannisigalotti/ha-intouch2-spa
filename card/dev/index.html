@@ -68,7 +68,7 @@ window.fake = { set, push, states };
 const params = new URLSearchParams(location.search);
 await import("../../custom_components/intouch2_spa/frontend/dist/intouch2-spa-card.js");
 card = document.createElement("intouch2-spa-card");
-card.setConfig({ model: params.get("model") || "mars", cladding: params.get("cladding") || "anthracite", floor: params.get("floor") || "stone", backdrop: params.get("backdrop") || "evening" });
+card.setConfig({ model: params.get("model") || "mars", cladding: params.get("cladding") || "anthracite", floor: params.get("floor") || "stone", backdrop: params.get("backdrop") || "evening", wall: params.get("wall") || "tiles", wall_color: params.get("wall_color") || "cream" });
 document.getElementById("host").appendChild(card);
 push();
 </script>

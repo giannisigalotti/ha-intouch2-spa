@@ -22,8 +22,13 @@ export const CLADDING = {
 };
 
 // Floors and backdrops of the drawing.
-export const FLOORS = ["stone", "deck", "tiles", "grass", "concrete"];
+export const FLOORS = ["stone", "deck", "tiles", "parquet", "marble", "slate", "terracotta", "pebbles", "grass", "concrete"];
 export const BACKDROPS = ["evening", "room"];
+// Indoor walls (only in the room): finish and colour.
+export const WALLS = ["tiles", "plaster", "wood", "stone"];
+export const WALL_COLORS = {
+  white: "#f4f2ee", cream: "#e6e0d4", grey: "#b9b8b5", sage: "#aebfa4", blue: "#9fb7c9", terracotta: "#c98a6b", anthracite: "#55575a",
+};
 
 // Card sections, in their default order.
 export const SECTIONS = ["view", "temperature", "watercare", "controls", "filtration", "reminders"];

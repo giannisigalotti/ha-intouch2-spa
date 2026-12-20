@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.1.2
 
 - Card: 32 Wellis models to choose from (sizes and seat counts from the
   manufacturer's pages; seat order approximate), and a guide with pictures in
   `docs/card.md` / `docs/card.it.md`.
+- Card: Houston, Milano, Oslo and Rental Escape added (36 Wellis models).
+- Card: five more floors (parquet, marble, slate, terracotta, pebbles) and,
+  for the indoor room, the finish (`wall`) and colour (`wall_color`) of the
+  walls.
 - Card: standby, economy, lock, backlight and reminders are found by the
   integration's translation keys, not by English words in their names, so
   translated or renamed entities are still found.

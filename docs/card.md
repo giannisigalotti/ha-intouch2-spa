@@ -57,6 +57,7 @@ guessed from the board, because the board does not say which tub it is in.
 | Everest Life | `everest_life` | 2.36 × 2.36 | 2 | 3 |
 | Firenze Life | `firenze_life` | 2.13 × 1.6 | 2 | 1 |
 | Hercules | `hercules` | 2.16 × 2.16 | 1 | 5 |
+| Houston | `houston` | 2.16 × 2.16 | 0 | 7 |
 | Jupiter | `jupiter` | 2.0 × 2.0 | 1 | 5 |
 | Kilimanjaro Life | `kilimanjaro` | 2.36 × 2.36 | 1 | 5 |
 | Lima Life | `lima_life` | 2.18 × 2.18 | 0 | 7 |
@@ -67,13 +68,16 @@ guessed from the board, because the board does not say which tub it is in.
 | Mandala Life | `mandala_life` | 2.16 × 2.16 | 0 | 7 |
 | Manhattan Life | `manhattan_life` | 2.01 × 1.53 | 1 | 2 |
 | Marbella | `marbella` | 1.91 × 1.8 | 0 | 4 |
+| Milano | `milano` | 2.16 × 1.91 | 1 | 4 |
 | Mont Blanc | `mont_blanc` | 2.31 × 2.31 | 0 | 7 |
 | Monte Rosa | `monte_rosa` | 2.31 × 2.31 | 1 | 5 |
 | Olympus Life | `olympus` | 3.56 × 2.31 | 2 | 7 |
+| Oslo | `oslo` | 2.01 × 1.5 | 2 | 1 |
 | Palermo Life | `palermo_life` | 2.18 × 2.18 | 2 | 3 |
 | Pluto | `pluto` | 2.0 × 2.0 | 2 | 3 |
 | Porto | `porto` | 1.9 × 1.8 | 0 | 4 |
 | Prague Life | `prague_life` | 2.01 × 2.01 | 1 | 5 |
+| Rental Escape | `rental_escape` | 2.18 × 2.18 | 0 | 7 |
 | Sevilla P&P | `sevilla` | 2.0 × 2.0 | 1 | 5 |
 | Teide Life | `teide_life` | 2.16 × 1.6 | 1 | 2 |
 | Valencia | `valencia` | 2.18 × 2.18 | 0 | 7 |
@@ -92,8 +96,8 @@ manufacturer are used. `round` is a generic round tub with six seats.
 
 Wellis and the model names belong to their owner. They are used here only to
 tell which spa is drawn; this project is not affiliated with Wellis or Gecko.
-Some models are missing because their pages could not be read (Houston,
-Milano, Oslo): open an issue if you need one.
+Other Wellis models, and other brands that use in.touch2, are not included:
+open an issue with the real size and seats if you need one.
 
 ## Colours, floor and surroundings
 
@@ -101,9 +105,13 @@ Milano, Oslo): open an issue if you need one.
 
 - `cladding:` `anthracite`, `brown`, `ash_grey`, `teak`, `black`, `ice_white`,
   or any `#rrggbb`.
-- `floor:` `stone`, `deck` (wooden deck), `tiles`, `grass`, `concrete`.
+- `floor:` `stone`, `deck` (wooden deck), `tiles`, `parquet`, `marble`, `slate`,
+  `terracotta`, `pebbles`, `grass`, `concrete`.
 - `backdrop:` `evening` (garden at dusk, with plants) or `room` (tiled indoor
   room with a window).
+- `wall:` finish of the indoor walls, room only: `tiles`, `plaster`, `wood`,
+  `stone`. `wall_color:` `white`, `cream`, `grey`, `sage`, `blue`,
+  `terracotta`, `anthracite`, or any `#rrggbb`.
 
 ![Tiled room, teak cladding](img/card-room-teak.png)
 
@@ -160,6 +168,8 @@ model: mars
 cladding: anthracite
 floor: stone
 backdrop: evening
+wall: tiles                      # room only
+wall_color: cream                # room only
 light_color: [46, 155, 255]      # colour of the LEDs when the light has none
 mode: full                       # full or compact
 collapsible: true

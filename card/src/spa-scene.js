@@ -212,6 +212,38 @@ export function createSpaScene(host, options = {}) {
       for (let y = 0; y <= w; y += 128) g.fillRect(0, y - 1, w, 2);
       for (let y = 0; y < w; y += 128) for (let x = (y / 128) % 2 ? 128 : 0; x <= w; x += 256) g.fillRect(x - 1, y, 2, 128);
     },
+    parquet: (g, w) => { // oak boards laid in a staggered pattern
+      const plank = w / 8;
+      for (let y = 0; y < w; y += plank) {
+        for (let x = -((y / plank) % 2) * 128; x < w; x += 256) {
+          const L = rnd(0.88, 1.06);
+          g.fillStyle = `rgb(${Math.round(176 * L)},${Math.round(132 * L)},${Math.round(86 * L)})`; g.fillRect(x, y, 256, plank);
+          for (let i = 0; i < 6; i++) { g.strokeStyle = `rgba(90,55,25,${rnd(0.05, 0.14)})`; g.lineWidth = 1; const gy = y + rnd(3, plank - 3); g.beginPath(); g.moveTo(x, gy); g.lineTo(x + 256, gy + rnd(-2, 2)); g.stroke(); }
+          g.fillStyle = "rgba(40,22,8,0.7)"; g.fillRect(x, y, 256, 2); g.fillRect(x, y, 2, plank);
+        }
+      }
+    },
+    marble: (g, w) => { // white marble with grey veins
+      g.fillStyle = "#e8e6e1"; g.fillRect(0, 0, w, w);
+      for (let i = 0; i < 26; i++) { g.strokeStyle = `rgba(110,112,118,${rnd(0.08, 0.28)})`; g.lineWidth = rnd(0.6, 2.4); g.beginPath(); let x = rnd(0, w), y = rnd(0, w); g.moveTo(x, y); for (let k = 0; k < 7; k++) { x += rnd(-70, 70); y += rnd(10, 80); g.lineTo(x, y); } g.stroke(); }
+      speckle(g, w, 1500, 0.015);
+      g.fillStyle = "rgba(90,90,95,0.55)"; for (let k = 0; k <= w; k += 256) { g.fillRect(0, k - 1, w, 2); g.fillRect(k - 1, 0, 2, w); }
+    },
+    slate: (g, w) => { // dark slate tiles
+      g.fillStyle = "#3a3d42"; g.fillRect(0, 0, w, w);
+      for (let y = 0; y < w; y += 128) for (let x = 0; x < w; x += 128) { g.fillStyle = `rgba(${rnd(0, 1) > .5 ? 255 : 0},${rnd(0, 1) > .5 ? 255 : 0},${rnd(0, 1) > .5 ? 255 : 0},${rnd(0.02, 0.07)})`; g.fillRect(x, y, 128, 128); }
+      speckle(g, w, 3500, 0.03);
+      g.fillStyle = "rgba(10,10,12,0.85)"; for (let k = 0; k <= w; k += 128) { g.fillRect(0, k - 1, w, 3); g.fillRect(k - 1, 0, 3, w); }
+    },
+    terracotta: (g, w) => { // warm terracotta tiles
+      for (let y = 0; y < w; y += 128) for (let x = 0; x < w; x += 128) { const L = rnd(0.9, 1.08); g.fillStyle = `rgb(${Math.round(176 * L)},${Math.round(98 * L)},${Math.round(66 * L)})`; g.fillRect(x, y, 128, 128); }
+      speckle(g, w, 3000, 0.03);
+      g.fillStyle = "rgba(90,60,45,0.8)"; for (let k = 0; k <= w; k += 128) { g.fillRect(0, k - 1, w, 3); g.fillRect(k - 1, 0, 3, w); }
+    },
+    pebbles: (g, w) => { // river pebbles
+      g.fillStyle = "#6e6a63"; g.fillRect(0, 0, w, w);
+      for (let i = 0; i < 700; i++) { const x = rnd(0, w), y = rnd(0, w), r = rnd(7, 15), t = rnd(0.55, 1.1); g.fillStyle = `rgb(${Math.round(150 * t)},${Math.round(144 * t)},${Math.round(134 * t)})`; g.beginPath(); g.ellipse(x, y, r, r * rnd(0.6, 0.9), rnd(0, 3), 0, 6.3); g.fill(); g.fillStyle = "rgba(0,0,0,0.25)"; g.beginPath(); g.ellipse(x + 2, y + 2, r * 0.9, r * 0.6, 0, 0, 6.3); g.fill(); }
+    },
     grass: (g, w) => { // short lawn
       g.fillStyle = "#3f6b2c"; g.fillRect(0, 0, w, w);
       for (let i = 0; i < 9000; i++) { const x = rnd(0, w), y = rnd(0, w); g.strokeStyle = `rgba(${rnd(40, 120)},${rnd(110, 170)},${rnd(30, 60)},0.5)`; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd(-2, 2), y - rnd(3, 7)); g.stroke(); }
@@ -236,12 +268,35 @@ export function createSpaScene(host, options = {}) {
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
   });
   skyTex.wrapS = skyTex.wrapT = THREE.ClampToEdgeWrapping; skyTex.repeat.set(1, 1);
-  const wallTex = canvasTex(512, 512, (g, w) => {
-    g.fillStyle = "#e6e0d4"; g.fillRect(0, 0, w, w);
-    for (let y = 0; y < w; y += 128) for (let x = 0; x < w; x += 256) { g.fillStyle = `rgba(150,140,120,${rnd(0.02, 0.07)})`; g.fillRect(x, y, 256, 128); }
-    for (let i = 0; i < 60; i++) { g.strokeStyle = `rgba(160,150,130,${rnd(0.05, 0.12)})`; g.beginPath(); const y = rnd(0, w); g.moveTo(0, y); g.bezierCurveTo(w / 3, y + rnd(-20, 20), w * 2 / 3, y + rnd(-20, 20), w, y + rnd(-10, 10)); g.stroke(); }
-    g.fillStyle = "rgba(140,130,115,0.6)"; for (let y = 0; y <= w; y += 128) g.fillRect(0, y - 1, w, 2); for (let x = 0; x <= w; x += 256) g.fillRect(x - 1, 0, 2, w);
-  });
+  // Interior walls: near-white textures, tinted by the wall colour.
+  const WALL_TEX = {
+    tiles: (g, w) => {
+      g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, w);
+      for (let y = 0; y < w; y += 128) for (let x = 0; x < w; x += 256) { g.fillStyle = `rgba(120,110,100,${rnd(0.02, 0.07)})`; g.fillRect(x, y, 256, 128); }
+      for (let i = 0; i < 60; i++) { g.strokeStyle = `rgba(120,110,100,${rnd(0.04, 0.1)})`; g.beginPath(); const y = rnd(0, w); g.moveTo(0, y); g.bezierCurveTo(w / 3, y + rnd(-20, 20), w * 2 / 3, y + rnd(-20, 20), w, y + rnd(-10, 10)); g.stroke(); }
+      g.fillStyle = "rgba(90,85,75,0.55)"; for (let y = 0; y <= w; y += 128) g.fillRect(0, y - 1, w, 2); for (let x = 0; x <= w; x += 256) g.fillRect(x - 1, 0, 2, w);
+    },
+    plaster: (g, w) => { // smooth painted plaster
+      g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, w);
+      for (let i = 0; i < 5000; i++) { g.fillStyle = `rgba(${rnd(0, 1) > .5 ? 0 : 120},${rnd(0, 1) > .5 ? 0 : 120},${rnd(0, 1) > .5 ? 0 : 120},0.02)`; g.fillRect(rnd(0, w), rnd(0, w), rnd(2, 8), rnd(2, 8)); }
+    },
+    wood: (g, w) => { // vertical wooden panels
+      const bw = w / 8;
+      for (let x = 0; x < w; x += bw) { const L = rnd(0.86, 1); g.fillStyle = `rgb(${Math.round(255 * L)},${Math.round(255 * L)},${Math.round(255 * L)})`; g.fillRect(x, 0, bw, w);
+        for (let i = 0; i < 10; i++) { g.strokeStyle = `rgba(70,50,30,${rnd(0.05, 0.14)})`; g.beginPath(); const gx = x + rnd(3, bw - 3); g.moveTo(gx, 0); for (let y = 0; y <= w; y += 32) g.lineTo(gx + Math.sin(y / 60 + i) * 1.2, y); g.stroke(); }
+        g.fillStyle = "rgba(40,28,15,0.7)"; g.fillRect(x, 0, 2, w); }
+    },
+    stone: (g, w) => { // stacked stone blocks
+      g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, w);
+      for (let y = 0; y < w; y += 85) { let x = -rnd(0, 120); while (x < w) { const bw = rnd(110, 200), L = rnd(0.82, 1); g.fillStyle = `rgb(${Math.round(255 * L)},${Math.round(255 * L)},${Math.round(255 * L)})`; g.fillRect(x, y, bw, 85); g.fillStyle = "rgba(60,60,60,0.7)"; g.fillRect(x, y, 3, 85); x += bw; } g.fillRect(0, y, w, 3); }
+      speckle(g, w, 3000, 0.03);
+    },
+  };
+  const WALL_COLORS = { white: "#f4f2ee", cream: "#e6e0d4", grey: "#b9b8b5", sage: "#aebfa4", blue: "#9fb7c9", terracotta: "#c98a6b", anthracite: "#55575a" };
+  const wallTexCache = {};
+  const wallMap = (k) => (wallTexCache[k] ||= canvasTex(512, 512, WALL_TEX[k] || WALL_TEX.tiles));
+  const wallColor = (c) => WALL_COLORS[c] || (/^#[0-9a-f]{6}$/i.test(c || "") ? c : WALL_COLORS.cream);
+  st.wall = WALL_TEX[options.wall] ? options.wall : "tiles"; st.wallColor = options.wall_color || "cream";
   const mLeaf = new THREE.MeshStandardMaterial({ color: "#2f5a2a", roughness: 0.8, flatShading: true });
   const mPot = new THREE.MeshStandardMaterial({ color: "#3a3d42", roughness: 0.6 });
   let setting = null, roomHalf = 0;
@@ -260,12 +315,13 @@ export function createSpaScene(host, options = {}) {
     const W = M ? M.W : 2.13, D = M ? M.D : 1.6;
     if (st.backdrop === "room") {
       const size = Math.max(8, 2 * controls.minDistance + 3), hgt = 3.2; roomHalf = size / 2;
-      const walls = wallTex.clone(); walls.needsUpdate = true; walls.repeat.set(size / 1.5, hgt / 1.5);
+      const walls = wallMap(st.wall).clone(); walls.needsUpdate = true; walls.repeat.set(size / 1.5, hgt / 1.5);
+      const wallMat = () => new THREE.MeshStandardMaterial({ map: walls, color: wallColor(st.wallColor), side: THREE.BackSide, roughness: st.wall === "plaster" ? 0.9 : 0.7 });
       const room = new THREE.Mesh(new THREE.BoxGeometry(size, hgt, size), [
-        ...Array(2).fill(new THREE.MeshStandardMaterial({ map: walls, side: THREE.BackSide, roughness: 0.7 })),
+        wallMat(), wallMat(),
         new THREE.MeshStandardMaterial({ color: "#cfcac0", side: THREE.BackSide, roughness: 1 }),
         new THREE.MeshBasicMaterial({ visible: false }),
-        ...Array(2).fill(new THREE.MeshStandardMaterial({ map: walls, side: THREE.BackSide, roughness: 0.7 })),
+        wallMat(), wallMat(),
       ]);
       room.position.y = hgt / 2; room.receiveShadow = true; setting.add(room);
       // a night window on the back wall
@@ -585,9 +641,13 @@ export function createSpaScene(host, options = {}) {
     },
     setModel(key) { if (MODELS[key] && key !== M.key) showSpa(key); },
     setCladding(c) { st.cladding = c; mWood.color.set(claddingColor(c)); },
-    setSurroundings({ floor, backdrop }) {
+    setSurroundings({ floor, backdrop, wall, wall_color }) {
+      let rebuild = false;
+      if (wall && WALL_TEX[wall] && wall !== st.wall) { st.wall = wall; rebuild = true; }
+      if (wall_color && wall_color !== st.wallColor) { st.wallColor = wall_color; rebuild = true; }
       if (floor && FLOOR_TEX[floor] && floor !== st.floor) { st.floor = floor; mGround.map = floorMap(floor); mGround.needsUpdate = true; }
-      if (backdrop && backdrop !== st.backdrop) { st.backdrop = backdrop; buildSetting(); }
+      if (backdrop && backdrop !== st.backdrop) { st.backdrop = backdrop; rebuild = true; }
+      if (rebuild) buildSetting();
     },
     setSpin(on) { st.spin = on; controls.autoRotate = on; },
     dispose() {

@@ -102,7 +102,7 @@ frontend: non c'è altro da installare. Si trova tra le card come
   luce mostra lo stato e il colore veri, l'acqua ribolle con la velocità della
   pompa, sale il vapore quando riscalda.
 - Il **modello** si sceglie nelle impostazioni della card, non si ricava mai
-  dalla scheda: 32 modelli Wellis più una vasca rotonda generica (misure e posti
+  dalla scheda: 36 modelli Wellis più una vasca rotonda generica (misure e posti
   dalle pagine del costruttore, ordine dei posti approssimato).
   Anche il **colore della fiancata**, il **pavimento** (pietra, pedana in
   legno, piastrelle chiare, prato, cemento) e l'**ambiente** (giardino di

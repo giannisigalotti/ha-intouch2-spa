@@ -6,7 +6,7 @@ import { findEntities, nextPumpCall, pumpLevel, shortName, spaDevices } from "./
 import { texts } from "./i18n.js";
 import "./editor.js";
 
-const VERSION = "0.1.1";
+const VERSION = "0.1.2";
 const DEFAULT_COLOR = "#2E9BFF";
 
 const STYLE = `
@@ -206,6 +206,8 @@ class InTouch2SpaCard extends HTMLElement {
         cladding: this._config.cladding,
         floor: this._config.floor,
         backdrop: this._config.backdrop,
+        wall: this._config.wall,
+        wall_color: this._config.wall_color,
         state: { spin: this._spin },
         onSpinChange: (on) => {
           this._spin = on;
@@ -255,7 +257,7 @@ class InTouch2SpaCard extends HTMLElement {
     const color = rgb ? hex(rgb) : Array.isArray(cfg.light_color) ? hex(cfg.light_color) : cfg.light_color || DEFAULT_COLOR;
     this._scene?.setModel(cfg.model);
     this._scene?.setCladding(cfg.cladding);
-    this._scene?.setSurroundings({ floor: cfg.floor || "stone", backdrop: cfg.backdrop || "evening" });
+    this._scene?.setSurroundings({ floor: cfg.floor || "stone", backdrop: cfg.backdrop || "evening", wall: cfg.wall || "tiles", wall_color: cfg.wall_color || "cream" });
     this._scene?.setState({ light: light?.state === "on", color, pump: Math.max(0, ...e.pumps.map((id) => pumpLevel(st(id)))), heat: heating });
     $("tag").textContent = t.models[cfg.model] || MODEL_NAMES[cfg.model] || "";
     $("spin").title = t.rotate;

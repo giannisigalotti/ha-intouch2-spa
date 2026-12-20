@@ -7,7 +7,8 @@
 // are drawn as a square or rectangle with rounded corners, with the seats
 // spread around the walls: the order of the seats is NOT taken from any
 // drawing, so it is only an approximation. Versions of one model that differ
-// only in finish (Premium / Deluxe / Essential) share a size and seats.
+// only in finish (Premium / Deluxe / Essential) or in the way they are
+// installed (P&P / PRO, as Milano and Oslo) share a size and seats.
 //
 //   key: [name, long side, short side, loungers, upright seats]
 export const AUTO_MODELS = {
@@ -39,6 +40,10 @@ export const AUTO_MODELS = {
   castor: ["Castor P&P", 2.0, 2.0, 1, 5],
   sevilla: ["Sevilla P&P", 2.0, 2.0, 1, 5],
   manhattan_life: ["Manhattan Life", 2.01, 1.53, 1, 2],
+  houston: ["Houston", 2.159, 2.159, 0, 7],
+  milano: ["Milano", 2.159, 1.905, 1, 4],
+  oslo: ["Oslo", 2.007, 1.499, 2, 1],
+  rental_escape: ["Rental Escape", 2.184, 2.184, 0, 7],
 };
 
 // Models with a hand-made seat layout (in spa-scene.js).

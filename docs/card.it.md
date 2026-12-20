@@ -58,6 +58,7 @@ ricavata dalla scheda, perché la scheda non dice in che vasca si trova.
 | Everest Life | `everest_life` | 2.36 × 2.36 | 2 | 3 |
 | Firenze Life | `firenze_life` | 2.13 × 1.6 | 2 | 1 |
 | Hercules | `hercules` | 2.16 × 2.16 | 1 | 5 |
+| Houston | `houston` | 2.16 × 2.16 | 0 | 7 |
 | Jupiter | `jupiter` | 2.0 × 2.0 | 1 | 5 |
 | Kilimanjaro Life | `kilimanjaro` | 2.36 × 2.36 | 1 | 5 |
 | Lima Life | `lima_life` | 2.18 × 2.18 | 0 | 7 |
@@ -68,13 +69,16 @@ ricavata dalla scheda, perché la scheda non dice in che vasca si trova.
 | Mandala Life | `mandala_life` | 2.16 × 2.16 | 0 | 7 |
 | Manhattan Life | `manhattan_life` | 2.01 × 1.53 | 1 | 2 |
 | Marbella | `marbella` | 1.91 × 1.8 | 0 | 4 |
+| Milano | `milano` | 2.16 × 1.91 | 1 | 4 |
 | Mont Blanc | `mont_blanc` | 2.31 × 2.31 | 0 | 7 |
 | Monte Rosa | `monte_rosa` | 2.31 × 2.31 | 1 | 5 |
 | Olympus Life | `olympus` | 3.56 × 2.31 | 2 | 7 |
+| Oslo | `oslo` | 2.01 × 1.5 | 2 | 1 |
 | Palermo Life | `palermo_life` | 2.18 × 2.18 | 2 | 3 |
 | Pluto | `pluto` | 2.0 × 2.0 | 2 | 3 |
 | Porto | `porto` | 1.9 × 1.8 | 0 | 4 |
 | Prague Life | `prague_life` | 2.01 × 2.01 | 1 | 5 |
+| Rental Escape | `rental_escape` | 2.18 × 2.18 | 0 | 7 |
 | Sevilla P&P | `sevilla` | 2.0 × 2.0 | 1 | 5 |
 | Teide Life | `teide_life` | 2.16 × 1.6 | 1 | 2 |
 | Valencia | `valencia` | 2.18 × 2.18 | 0 | 7 |
@@ -93,8 +97,8 @@ una vasca rotonda generica a sei posti.
 
 Wellis e i nomi dei modelli appartengono al loro proprietario e qui servono
 solo a dire quale spa è disegnata; il progetto non è affiliato a Wellis né a
-Gecko. Mancano alcuni modelli perché le loro pagine non erano leggibili
-(Houston, Milano, Oslo): apri una segnalazione se te ne serve uno.
+Gecko. Mancano gli altri modelli Wellis e le altre marche con in.touch2: apri una
+segnalazione con misure e posti reali se te ne serve uno.
 
 ## Colori, pavimento e ambiente
 
@@ -103,9 +107,14 @@ Gecko. Mancano alcuni modelli perché le loro pagine non erano leggibili
 - `cladding:` `anthracite`, `brown`, `ash_grey`, `teak`, `black`, `ice_white`,
   oppure un qualsiasi `#rrggbb`.
 - `floor:` `stone` (pietra), `deck` (pedana di legno), `tiles` (piastrelle),
-  `grass` (prato), `concrete` (cemento).
+  `parquet`, `marble` (marmo), `slate` (ardesia), `terracotta` (cotto),
+  `pebbles` (ciottoli), `grass` (prato), `concrete` (cemento).
 - `backdrop:` `evening` (giardino al tramonto, con le piante) o `room` (stanza
   piastrellata con finestra).
+- `wall:` finitura delle pareti interne, solo nella stanza: `tiles`
+  (piastrelle), `plaster` (intonaco), `wood` (legno), `stone` (pietra).
+  `wall_color:` `white`, `cream`, `grey`, `sage`, `blue`, `terracotta`,
+  `anthracite`, oppure un `#rrggbb`.
 
 ![Stanza piastrellata, fiancata teak](img/card-room-teak.png)
 
@@ -161,6 +170,8 @@ model: mars
 cladding: anthracite
 floor: stone
 backdrop: evening
+wall: tiles                      # solo stanza
+wall_color: cream                # solo stanza
 light_color: [46, 155, 255]      # colore dei LED se la luce non ne ha
 mode: full                       # full o compact
 collapsible: true
