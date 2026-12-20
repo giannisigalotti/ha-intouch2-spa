@@ -63,9 +63,9 @@ anche la card, non c'è altro da scaricare.
 
 ### Con un clic (My Home Assistant)
 
-Se hai [HACS](https://hacs.xyz) installato, questo pulsante apre il tuo Home
-Assistant sulla pagina di questo repository, pronto per il download (la prima
-volta chiede l'indirizzo del tuo Home Assistant):
+Con qualsiasi versione (Marketplace dalla 2026.11, oppure [HACS](https://hacs.xyz)),
+questo pulsante apre il tuo Home Assistant sulla pagina di questo repository,
+pronto per il download (la prima volta chiede l'indirizzo del tuo Home Assistant):
 
 [![Apri il tuo Home Assistant e questo repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=giannisigalotti&repository=ha-intouch2-spa&category=integration)
 
@@ -74,7 +74,15 @@ pulsante avvia la configurazione:
 
 [![Apri il tuo Home Assistant e avvia la configurazione dell'integrazione.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=intouch2_spa)
 
-### HACS, a mano (repository personalizzato)
+### Marketplace, a mano (Home Assistant 2026.11 o successivo)
+
+1. *Impostazioni → Marketplace*. Alla prima apertura leggi e accetta l'avviso.
+2. *Aggiungi dal collegamento*, *Collegamento GitHub*
+   `https://github.com/giannisigalotti/ha-intouch2-spa`, poi *Aggiungi*. Se te
+   lo chiede, come *Tipo* scegli *Integrazione*.
+3. Apri **in.touch2 Spa**, scegli *Installa* e riavvia Home Assistant.
+
+### HACS, a mano (Home Assistant 2026.10 e precedenti, repository personalizzato)
 
 1. HACS → ⋮ → *Archivi digitali personalizzati* → aggiungi
    `https://github.com/giannisigalotti/ha-intouch2-spa`, categoria
@@ -178,6 +186,9 @@ Impostazioni → App companion → Debug → Reset frontend cache).
 - Il protocollo di geckolib è stato ricostruito dal suo autore osservando il
   modulo: questa integrazione non scrive sulla spa nulla oltre a quello che fa
   già l'integrazione gecko.
+
+## Altre integrazioni
+Le altre integrazioni per Home Assistant dello stesso autore sono elencate nel [profilo GitHub](https://github.com/giannisigalotti).
 
 ## Licenza
 

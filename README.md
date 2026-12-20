@@ -57,9 +57,10 @@ card, there is nothing else to download.
 
 ### One click (My Home Assistant)
 
-If you have [HACS](https://hacs.xyz) installed, this button opens your Home
-Assistant on the page of this repository, ready to download (it asks for the
-address of your Home Assistant the first time):
+On any version (Marketplace on Home Assistant 2026.11 or later, or
+[HACS](https://hacs.xyz)), this button opens your Home Assistant on the page of
+this repository, ready to download (it asks for the address of your Home
+Assistant the first time):
 
 [![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=giannisigalotti&repository=ha-intouch2-spa&category=integration)
 
@@ -68,7 +69,15 @@ button starts the setup:
 
 [![Open your Home Assistant instance and start setting up the integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=intouch2_spa)
 
-### HACS, by hand (custom repository)
+### Marketplace, by hand (Home Assistant 2026.11 or later)
+
+1. *Settings → Marketplace*. On the first visit, read and accept the warning.
+2. *Add from link*, *GitHub link*
+   `https://github.com/giannisigalotti/ha-intouch2-spa`, then *Add*. If asked,
+   choose *Integration* as *Type*.
+3. Open **in.touch2 Spa**, select *Install* and restart Home Assistant.
+
+### HACS, by hand (Home Assistant 2026.10 or earlier, custom repository)
 
 1. HACS → ⋮ → *Custom repositories* → add
    `https://github.com/giannisigalotti/ha-intouch2-spa`, category
@@ -225,6 +234,9 @@ cd card && npm ci && npm run build
 
 `card/dev/index.html` runs the built card against a fake Home Assistant
 (serve the repository with `python3 -m http.server` and open it).
+
+## More integrations
+Other Home Assistant integrations by the same author are listed on the [GitHub profile](https://github.com/giannisigalotti).
 
 ## Licence
 
