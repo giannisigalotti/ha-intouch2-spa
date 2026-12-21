@@ -1,2 +1,4 @@
 pytest-homeassistant-custom-component==0.13.375
 geckolib==1.0.16
+# habluetooth 10 removed what the test plugin patches
+habluetooth<10
