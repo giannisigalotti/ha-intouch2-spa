@@ -34,9 +34,6 @@
       "overheat_error": {
         "name": "Overheat error"
       },
-      "temperature_not_valid": {
-        "name": "Temperature not valid"
-      },
       "heater_relay_stuck": {
         "name": "Heater relay stuck"
       },

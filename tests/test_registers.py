@@ -19,6 +19,7 @@ from custom_components.intouch2_spa.names import (
 from custom_components.intouch2_spa.registers import (
     BINARY_SENSORS,
     ERROR_NAMES,
+    FORMER_ERRORS,
     NEVER_WRITE,
     SENSORS,
     SpaBinarySensorDescription,
@@ -94,7 +95,7 @@ def test_errors_of_the_reference_board() -> None:
     rows = {row.key: row for row in error_descriptions(log.error_keys, log.accessors)}
 
     # One sensor per error the board declares: all on/off on this board.
-    assert set(rows) == set(log.error_keys)
+    assert set(rows) == set(log.error_keys) - set(FORMER_ERRORS)
     assert rows["ThermFuseErr"].translation_key == "thermal_fuse_error"
     # Unknown meaning: shown with the register name.
     assert rows["KinPumpOff"].translation_key is None
@@ -103,6 +104,12 @@ def test_errors_of_the_reference_board() -> None:
     assert rows["SlaveThermFuseErr"].entity_registry_enabled_default is False
     assert rows["ThermFuseErr"].entity_registry_enabled_default is True
     assert all(r.device_class == "problem" for r in rows.values())
+
+
+def test_status_flags_are_not_errors() -> None:
+    accessors = _log_struct("inyj-log-57").accessors
+    assert set(FORMER_ERRORS) & set(accessors)
+    assert error_descriptions(FORMER_ERRORS, accessors) == []
 
 
 def test_numeric_error_codes_are_left_out() -> None:

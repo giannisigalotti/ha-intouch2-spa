@@ -83,6 +83,8 @@ def _states(hass: HomeAssistant, ids: dict[tuple[str, str], str]) -> dict:
 async def test_same_entities_and_states_as_gecko(
     hass: HomeAssistant, sim_entry: MockConfigEntry
 ) -> None:
+    # gecko counted the reminders from the UTC date up to 0.1.34: same day here.
+    await hass.config.async_set_time_zone("UTC")
     old = _gecko_entry()
     old.add_to_hass(hass)
     sim_entry.add_to_hass(hass)

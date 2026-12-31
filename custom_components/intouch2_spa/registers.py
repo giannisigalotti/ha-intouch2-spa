@@ -214,7 +214,6 @@ ERROR_NAMES: Mapping[str, str] = {
     "ThermFuseErr": "thermal_fuse_error",
     "ThermistanceErr": "probe_error",
     "RegOverHeat": "overheat_error",
-    "TempNotValid": "temperature_not_valid",
     "HeaterStuck": "heater_relay_stuck",
     "RelayStuck": "relay_stuck",
     "P1HStuck": "pump_1_high_speed_relay_stuck",
@@ -222,6 +221,11 @@ ERROR_NAMES: Mapping[str, str] = {
     "AmbiantOHLevel2": "ambient_overheat_level_2",
     "FiltSuspendedByErr": "filtration_suspended_by_error",
 }
+
+# Status flags that geckolib lists, or listed up to 1.0.16, among the errors:
+# they are also on when the spa has no error, so they get no sensor. The ones
+# made by the versions before 0.1.5 are removed.
+FORMER_ERRORS = ("OverTemp", "TempNotValid", "SlaveOverTemp", "SlaveTempNotValid")
 
 # Errors of an optional second (slave) board: off by default, since most
 # spas have none.
@@ -234,6 +238,8 @@ def error_descriptions(
     """Rows for the on/off error registers the board declares."""
     rows = []
     for key in error_keys:
+        if key in FORMER_ERRORS:
+            continue
         accessor = accessors.get(key)
         if not isinstance(accessor, GeckoBoolStructAccessor):
             continue  # numeric error codes are not on/off: left out for now

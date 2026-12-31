@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
-from datetime import UTC, datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING, Any
 
 from geckolib import GeckoReminderType
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.const import EntityCategory, UnitOfTemperature
+from homeassistant.util import dt as dt_util
 
 from .entity import SpaEntity
 from .platform import Source, register_sources, register_unique_id, setup_platform
@@ -131,7 +132,15 @@ class AutomationSensor(SpaEntity, SensorEntity):
 
 
 class CurrentTemperatureSensor(AutomationSensor):
-    """Water temperature: unavailable while the heater says so."""
+    """Water temperature: unavailable with the heater, unknown if not valid."""
+
+    @property
+    def native_value(self) -> Any:
+        """Temperature, or None while the board says its reading is not valid."""
+        facade = self._spa.ready_facade
+        if facade is None or not facade.water_heater.is_temperature_valid:
+            return None
+        return super().native_value
 
     @property
     def available(self) -> bool:
@@ -169,20 +178,23 @@ class ReminderSensor(SpaEntity, SensorEntity):
 
     @property
     def native_value(self) -> datetime | None:
-        """Midnight (UTC) of the due day, as ``gecko`` shows it."""
-        return reminder_due(self.obj, self._kind)
+        """Midnight of the due day, in the time zone of Home Assistant."""
+        due = reminder_due(self.obj, self._kind)
+        return None if due is None else dt_util.start_of_local_day(due)
 
 
-def reminder_due(reminders: Any, kind: GeckoReminderType) -> datetime | None:
-    """Due day of a reminder, or None when unknown."""
+def reminder_due(reminders: Any, kind: GeckoReminderType) -> date | None:
+    """Due day of a reminder, or None when unknown.
+
+    The spa counts the days left: they start from today where Home Assistant
+    is, not from the UTC date.
+    """
     if reminders is None:
         return None
     reminder = reminders.get_reminder(kind)
     if reminder is None:
         return None
-    today = datetime.now(tz=UTC).date()
-    midnight = datetime(today.year, today.month, today.day, tzinfo=UTC)
-    return midnight + timedelta(reminder.days)
+    return dt_util.now().date() + timedelta(days=reminder.days)
 
 
 class RegisterSensor(SpaEntity, SensorEntity):

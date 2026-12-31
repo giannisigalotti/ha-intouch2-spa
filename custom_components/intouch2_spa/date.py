@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
-from datetime import UTC, date, datetime
+from datetime import date
 import logging
 from typing import TYPE_CHECKING
 
 from geckolib import GeckoReminderType
 from homeassistant.components.date import DateEntity
 from homeassistant.const import EntityCategory
+from homeassistant.util import dt as dt_util
 
 from .entity import SpaEntity
 from .platform import Source, setup_platform
@@ -68,11 +69,10 @@ class ReminderDate(SpaEntity, DateEntity):
     @property
     def native_value(self) -> date | None:
         """Due day."""
-        due = reminder_due(self.obj, self._kind)
-        return None if due is None else due.date()
+        return reminder_due(self.obj, self._kind)
 
     async def async_set_value(self, value: date) -> None:
         """Reschedule the reminder through geckolib."""
-        days = (value - datetime.now(tz=UTC).date()).days
+        days = (value - dt_util.now().date()).days
         _LOGGER.debug("Set reminder %s to %d days", self._kind, days)
         await self.obj.set_reminder(self._kind, days)

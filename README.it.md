@@ -37,8 +37,8 @@ supporta.
 - **Tutto quello che offre l'integrazione gecko:** pompe e blower, luci,
   termostato con i preset WaterCare, scaldacqua, modalità economica e standby,
   blocco e retroilluminazione della tastiera, tasti del pannello, promemoria,
-  sensori della connessione. I comandi passano dagli stessi oggetti di
-  geckolib.
+  sensori della connessione, programma del sistema ad acqua salata Onzen (sola
+  lettura). I comandi passano dagli stessi oggetti di geckolib.
 - **Errori separati:** un sensore di problema per ogni errore che la scheda
   segnala (fusibile termico, sonde, surriscaldamento, relè bloccati…) invece
   di un unico testo.

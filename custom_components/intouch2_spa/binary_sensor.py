@@ -9,10 +9,17 @@ from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
     BinarySensorEntity,
 )
+from homeassistant.helpers import entity_registry as er
 
+from .const import DOMAIN
 from .entity import SpaEntity
 from .platform import Source, register_sources, register_unique_id, setup_platform
-from .registers import BINARY_SENSORS, SpaBinarySensorDescription, error_descriptions
+from .registers import (
+    BINARY_SENSORS,
+    FORMER_ERRORS,
+    SpaBinarySensorDescription,
+    error_descriptions,
+)
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -28,6 +35,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up the binary sensors."""
+    _remove_former_errors(hass, entry.runtime_data)
     setup_platform(
         entry,
         async_add_entities,
@@ -35,6 +43,17 @@ async def async_setup_entry(
         register_sources(BINARY_SENSORS, RegisterBinarySensor),
         _error_sources,
     )
+
+
+def _remove_former_errors(hass: HomeAssistant, spa: SpaConnection) -> None:
+    """Remove the sensors of the status flags once shown as errors."""
+    registry = er.async_get(hass)
+    for key in FORMER_ERRORS:
+        entity_id = registry.async_get_entity_id(
+            "binary_sensor", DOMAIN, register_unique_id(spa, key)
+        )
+        if entity_id is not None:
+            registry.async_remove(entity_id)
 
 
 def _error_sources(spa: SpaConnection) -> Iterable[Source]:

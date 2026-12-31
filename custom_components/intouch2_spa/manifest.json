@@ -19,7 +19,7 @@
     "geckolib"
   ],
   "requirements": [
-    "geckolib==1.0.16"
+    "geckolib==1.0.20"
   ],
-  "version": "0.1.4"
+  "version": "0.1.5"
 }

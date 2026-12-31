@@ -36,7 +36,8 @@ in.touch 3 or other cloud-only Gecko modules, which geckolib does not support.
 - **Everything the gecko integration offers:** pumps and blowers, lights,
   thermostat with the WaterCare presets, water heater, economy mode and
   standby, keypad lock and backlight, keypad keys, reminders, connection
-  sensors. Commands go through the same geckolib automation objects.
+  sensors, Onzen salt water schedule (read only). Commands go through the same
+  geckolib automation objects.
 - **Separate error sensors:** one problem sensor per error the board reports
   (thermal fuse, probes, overheat, stuck relays, …) instead of a single text.
 - **Filtration program** (read only): cycles per day, start time, duration,

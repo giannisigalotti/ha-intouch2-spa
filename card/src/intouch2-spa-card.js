@@ -1,12 +1,13 @@
 // Lovelace card for the in.touch2 Spa integration: a 3D spa that shows the
 // real light, pump and heating, with a control panel underneath. Sections
 // and command tiles can be switched off and put in any order.
+import { daysUntil } from "./days.js";
 import { CONTROLS, MODEL_KEYS, MODEL_NAMES, SECTIONS } from "./catalog.js";
 import { findEntities, nextPumpCall, pumpLevel, shortName, spaDevices } from "./entities.js";
 import { texts } from "./i18n.js";
 import "./editor.js";
 
-const VERSION = "0.1.4";
+const VERSION = "0.1.5";
 const DEFAULT_COLOR = "#2E9BFF";
 // Colours offered for the lights in the drawing (the real light is not changed).
 const PALETTE = ["#2E9BFF", "#27d3e6", "#33d17a", "#f5e03a", "#ff9a2e", "#ff3b3b", "#e63fd0", "#9b5cff", "#ffffff"];
@@ -358,7 +359,7 @@ class InTouch2SpaCard extends HTMLElement {
     for (const id of e.reminders) {
       const s = st(id);
       if (!s || Number.isNaN(Date.parse(s.state))) continue;
-      const days = Math.round((Date.parse(s.state) - Date.now()) / 86400000);
+      const days = daysUntil(s.state);
       const name = shortName(hass, id, deviceName).replace(/ due$/, "");
       due.push([t.reminders[name] || name, t.due_in(days), days <= 7 ? "warn" : "", id]);
     }

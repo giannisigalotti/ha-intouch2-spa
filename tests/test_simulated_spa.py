@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from geckolib.utils.simulator import GeckoSimulator
-from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE
+from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import ServiceValidationError
 import pytest
@@ -77,8 +77,6 @@ async def test_entities_of_an_inyj(
             "binary_sensor/Temperature probe error",
             "binary_sensor/Overheat error",
             "binary_sensor/RhRegProbeErr",
-            "binary_sensor/Temperature not valid",
-            "binary_sensor/OverTemp",
             "binary_sensor/Heater relay stuck",
             "binary_sensor/Relay stuck",
             "binary_sensor/Pump 1 high speed relay stuck",
@@ -280,5 +278,38 @@ async def test_diagnostics_hide_address_and_ids(
         assert sim_entry.data["client_id"] not in text
         assert result["board"]["pack"]
         assert result["registers"]["FiltStart"] == "02:00"
+    finally:
+        await _unload(hass, sim_entry)
+
+
+async def test_a_reading_not_valid_hides_only_the_temperature(
+    hass: HomeAssistant, sim_entry: MockConfigEntry, simulator: GeckoSimulator
+) -> None:
+    """The thermostat stays, its temperature is unknown and there is no error."""
+    names = await _setup(hass, sim_entry)
+    climate = names["climate/Heater"]
+    current = names["sensor/Current Temperature"]
+    register = simulator.structure.accessors["TempNotValid"]
+
+    def _temperature() -> float | None:
+        return hass.states.get(climate).attributes["current_temperature"]
+
+    async def _set_on_the_simulator(value: bool) -> None:
+        simulator.dispatch(register.async_set_value, value)
+        await hass.async_add_executor_job(simulator.queue.join)
+
+    try:
+        reading = hass.states.get(current).state
+        assert _temperature() is not None
+        errors = hass.states.get(names["sensor/Error(s)"]).state
+
+        await _set_on_the_simulator(True)
+        await wait_until(lambda: hass.states.get(current).state == STATE_UNKNOWN)
+        await wait_until(lambda: _temperature() is None)
+        assert hass.states.get(climate).state == "auto"
+        assert hass.states.get(names["sensor/Error(s)"]).state == errors
+
+        await _set_on_the_simulator(False)
+        await wait_until(lambda: hass.states.get(current).state == reading)
     finally:
         await _unload(hass, sim_entry)

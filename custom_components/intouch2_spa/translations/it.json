@@ -34,9 +34,6 @@
       "overheat_error": {
         "name": "Errore surriscaldamento"
       },
-      "temperature_not_valid": {
-        "name": "Temperatura non valida"
-      },
       "heater_relay_stuck": {
         "name": "Relè riscaldatore bloccato"
       },

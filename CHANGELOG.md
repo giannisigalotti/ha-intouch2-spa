@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.5
+
+- Reminders (rinse filter, change water...) are counted from the date in Home
+  Assistant's time zone. They used the UTC date, so the due day could be one day
+  off, for several hours a day in America, and so could a date you set.
+- Card: the days left to a reminder no longer drop by one in the afternoon.
+- geckolib 1.0.20 (was 1.0.16). The thermostat no longer disappears while the
+  board says its temperature reading is not valid, which also happens in normal
+  energy saving: only the current temperature is unknown.
+- `OverTemp` and "Temperature not valid" are no longer shown as errors: they are
+  status flags of the board, also on when nothing is wrong. Their sensors are
+  removed by the update.
+- Also from geckolib: inMix light colours now reach the spa, and spas with an
+  Onzen salt water system get its schedule, read only (not tried on a real one).
+
 ## 0.1.4
 
 - README: pictures of the card (full and compact panel, models seen from above,
